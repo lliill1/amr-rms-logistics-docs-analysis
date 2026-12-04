@@ -25,7 +25,7 @@ class ApiTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         tmp = Path(self.tmp.name)
-        settings = load_settings({"paths": {"data_dir": str(tmp / "data"), "output_dir": str(tmp / "out"),
+        settings = load_settings({"auth": {"mode": "legacy_local"}, "paths": {"data_dir": str(tmp / "data"), "output_dir": str(tmp / "out"),
                                             "db_file": str(tmp / "data" / "api.sqlite")}})
         self.archive = make(tmp / "archive")
         self.client = TestClient(create_app(settings, FakeLLM()))

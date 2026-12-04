@@ -10,6 +10,7 @@ from core import pipeline
 from core.db import one, rows
 
 from .. import schemas
+from ..audit import get_audit_actor, wrap_job, operation
 from ..deps import get_conn, get_state, reject_nulls
 from ..schemas import DocumentPatch, ProcessRequest
 from ..state import AppState
@@ -40,7 +41,7 @@ def _stats_out(stats, source: str) -> dict:
     return out
 
 
-def _start_processing(state: AppState, src: Path) -> dict:
+def _start_processing(state: AppState, src: Path, actor=None) -> dict:
     llm = state.llm_or_none()
 
     def run(progress):
@@ -51,32 +52,33 @@ def _start_processing(state: AppState, src: Path) -> dict:
             conn.close()
         return _stats_out(stats, str(src))
 
-    return state.jobs.start("process", run).to_dict()
+    return state.jobs.start("process", wrap_job(actor, "web.archive.process", run, src.name)).to_dict()
 
 
 @router.post("/archive/process", status_code=202)
-def process_path(body: ProcessRequest, state: AppState = Depends(get_state)):
+def process_path(body: ProcessRequest, state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     src = Path(body.path.strip().strip('"'))
     if not src.exists():
         raise HTTPException(404, f"Путь не найден: {src}")
-    return _start_processing(state, src)
+    return _start_processing(state, src, actor)
 
 
 @router.post("/archive/upload", status_code=202)
-def upload_zip(file: UploadFile = File(...), state: AppState = Depends(get_state)):
+def upload_zip(file: UploadFile = File(...), state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     name = Path(file.filename or "").name
     if not name.lower().endswith(".zip"):
         raise HTTPException(400, "Нужен файл .zip")
     up_dir = state.settings.data_dir / "uploads"
     up_dir.mkdir(parents=True, exist_ok=True)
     src = up_dir / name
-    with src.open("wb") as out:
-        shutil.copyfileobj(file.file, out)
-    return _start_processing(state, src)
+    with operation(actor, "web.archive.upload", name):
+        with src.open("wb") as out:
+            shutil.copyfileobj(file.file, out)
+    return _start_processing(state, src, actor)
 
 
 @router.post("/archive/embeddings", status_code=202)
-def build_embeddings(state: AppState = Depends(get_state)):
+def build_embeddings(state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     llm = state.llm_or_none()
     if llm is None:
         raise HTTPException(409, "Для смыслового поиска нужна запущенная Ollama с моделью эмбеддингов.")
@@ -89,7 +91,7 @@ def build_embeddings(state: AppState = Depends(get_state)):
             conn.close()
         return {"embedded": n}
 
-    return state.jobs.start("embeddings", run).to_dict()
+    return state.jobs.start("embeddings", wrap_job(actor, "web.analysis.embeddings", run)).to_dict()
 
 
 @router.get("/archive/summary")

@@ -10,6 +10,7 @@ from core import report
 from core.db import one
 
 from ..deps import get_conn, get_state
+from ..audit import get_audit_actor, record
 from ..schemas import DocxRequest
 from ..state import AppState
 
@@ -86,25 +87,43 @@ def _require_docs(conn) -> None:
 
 
 @router.post("/report/docx")
-def make_docx(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn)):
+def make_docx(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     _require_docs(conn)
-    path = report.build_docx(conn, state.settings.output_dir, include_auto=body.include_auto, project=body.project)
-    return _file_info(Path(path))
+    try:
+        path = report.build_docx(conn, state.settings.output_dir, include_auto=body.include_auto, project=body.project)
+        result = _file_info(Path(path))
+    except Exception:
+        record(actor, "web.report.docx", status="error")
+        raise
+    record(actor, "web.report.docx", Path(path).name)
+    return result
 
 
 @router.post("/report/xlsx")
-def make_xlsx(state: AppState = Depends(get_state), conn=Depends(get_conn)):
+def make_xlsx(state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     _require_docs(conn)
-    path = report.build_xlsx(conn, state.settings.output_dir)
-    return _file_info(Path(path))
+    try:
+        path = report.build_xlsx(conn, state.settings.output_dir)
+        result = _file_info(Path(path))
+    except Exception:
+        record(actor, "web.report.xlsx", status="error")
+        raise
+    record(actor, "web.report.xlsx", Path(path).name)
+    return result
 
 
 @router.post("/report/diagrams")
-def make_diagrams(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn)):
+def make_diagrams(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     """Архив схем в редактируемом виде: draw.io, SVG, Mermaid, PNG."""
     _require_docs(conn)
-    path = report.build_diagrams_zip(conn, state.settings.output_dir, include_auto=body.include_auto)
-    return _file_info(Path(path))
+    try:
+        path = report.build_diagrams_zip(conn, state.settings.output_dir, include_auto=body.include_auto)
+        result = _file_info(Path(path))
+    except Exception:
+        record(actor, "web.report.diagrams", status="error")
+        raise
+    record(actor, "web.report.diagrams", Path(path).name)
+    return result
 
 
 @router.get("/report/download/{filename}")
