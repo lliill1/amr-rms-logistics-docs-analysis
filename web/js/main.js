@@ -1,9 +1,10 @@
+import { api, setUnauthorizedHandler, resetApiSession } from './api.js';
 // DocAnalyzer AMR/RMS — веб-интерфейс. Статический, без сборки: все файлы лежат в web/.
-import { app, loadMeta, refreshStatus } from './app-state.js';
+import { app, refreshStatus } from './app-state.js';
 import { button, codeBlock, emptyState } from './components.js';
 import { copyText, h, mount } from './dom.js';
 import { icon } from './icons.js';
-import { JOB_LABELS, JOB_PAGES, jobEvents, jobPercent, jobs, resume } from './jobs.js';
+import { JOB_LABELS, JOB_PAGES, jobEvents, jobPercent, jobs, resume, resetJobs } from './jobs.js';
 import { closeOverlay } from './overlay.js';
 import { createArchivePage } from './pages/archive.js';
 import { createAskPage } from './pages/ask.js';
@@ -53,7 +54,7 @@ function renderStatusChip() {
   const s = app.get().status;
   statusBtn.className = 'statuschip';
   statusModel.textContent = '';
-  if (!s) { statusLabel.textContent = 'Проверяю Ollama…'; return; }
+  if (!s) { statusLabel.textContent = workingError ? 'Рабочие разделы недоступны' : 'Проверяю Ollama…'; return; }
   if (s.state === 'ok') {
     statusBtn.classList.add('statuschip--ok');
     statusLabel.textContent = 'Ollama';
@@ -70,7 +71,7 @@ function renderStatusChip() {
 function popoverContent() {
   const s = app.get().status;
   const body = [];
-  if (!s) return [h('p', { class: 'muted' }, 'Проверяю…')];
+  if (!s) return [h('p', { class: 'muted' }, workingError ? 'Подсистема анализа недоступна. Личный кабинет работает независимо.' : 'Проверяю…'), button({ label: 'Проверить снова', onClick: checkWorkspace })];
   if (s.state === 'ok') {
     body.push(h('div', { class: 'card__title' }, 'Ollama работает'),
       h('dl', null, h('dt', null, 'LLM'), h('dd', null, s.chat_model), h('dt', null, 'Эмбеддинги'), h('dd', null, s.embed_model)));
@@ -139,7 +140,11 @@ function renderJobChip() {
 }
 
 const root = document.getElementById('app');
-let currentUser = '';
+let currentUser = null;
+let working = false;
+let workingError = null;
+let epoch = 0;
+let switching = false;
 let initialized = false;
 const view = h('main', { class: 'view', id: 'view', tabIndex: -1 });
 const accountLabel = h('span');
@@ -149,7 +154,7 @@ const accountBtn = h('button', { class: 'btn btn--secondary account-btn', type: 
 }, 'aria-label': 'Открыть личный кабинет' }, icon('user-round', 16), accountLabel);
 function renderAccountBtn() {
   accountLabel.textContent = 'Личный кабинет';
-  accountBtn.title = currentUser ? `Личный кабинет пользователя ${currentUser}` : 'Открыть личный кабинет';
+  accountBtn.title = currentUser ? `Личный кабинет пользователя ${currentUser.login}` : 'Открыть личный кабинет';
 }
 const shell = h('div', { class: 'app' },
   h('header', { class: 'topbar' },
@@ -165,12 +170,13 @@ const shell = h('div', { class: 'app' },
 let current = null;
 
 function parseHash() {
-  const raw = location.hash.slice(1) || '/archive';
+  const raw = location.hash.slice(1) || '/profile';
   const [path, qs] = raw.split('?');
   return { path, query: new URLSearchParams(qs || '') };
 }
 
 function render() {
+  if (!currentUser || switching) return;
   const { path, query } = parseHash();
   const route = ROUTES.find((r) => r.path === path) || ROUTES[0];
   closeOverlay();
@@ -185,7 +191,12 @@ function render() {
   accountBtn.classList.toggle('is-active', accountSectionActive);
   accountSectionActive ? accountBtn.setAttribute('aria-current', 'page') : accountBtn.removeAttribute('aria-current');
   document.title = `${route.label} · DocAnalyzer AMR/RMS`;
-  current = route.create({ query, user: currentUser, onSwitchAccount: () => showLogin(true) });
+  if (!accountSectionActive && !working) {
+    current = null;
+    mount(view, h('section', { class: 'card' }, emptyState({ icon: 'info', title: 'Рабочий раздел недоступен', text: workingError || 'Проверяем доступность основного сервиса…', action: button({ label: 'В личный кабинет', onClick: () => { location.hash = '#/profile'; } }) })));
+    return;
+  }
+  current = route.create({ query, user: currentUser, onSwitchAccount: logout, onLogout: logout });
   mount(view, current.el);
   view.classList.remove('view'); // перезапуск анимации появления
   void view.offsetWidth;
@@ -193,71 +204,109 @@ function render() {
   window.scrollTo({ top: 0 });
 }
 
-function showFatal(err) {
-  const retry = button({ label: 'Повторить', icon: 'refresh-cw', variant: 'primary', onClick: () => location.reload() });
-  mount(view, h('section', { class: 'card' }, emptyState({
-    icon: 'triangle-alert', title: 'Нет связи с сервером',
-    text: `${err.message} Запустите run_web.bat или команду python server.py и обновите страницу.`, action: retry,
-  })));
+// ───────── запуск ─────────
+function clearSession() {
+  epoch++;
+  resetApiSession();
+  currentUser = null;
+  working = false;
+  workingError = null;
+  current?.destroy?.();
+  current = null;
+  closeOverlay();
+  closePopover();
+  view.replaceChildren();
+  resetJobs();
+  app.set({ meta: null, status: null });
+  document.querySelectorAll('.toasts').forEach(el => el.remove());
 }
 
-// ───────── запуск ─────────
-async function boot(username = '') {
-  currentUser = String(username || currentUser || 'Пользователь').trim() || 'Пользователь';
+async function logout() {
+  if (switching) return;
+  switching = true;
+  try {
+    await api.post('/auth/logout');
+    clearSession();
+    history.replaceState(null, '', '#/profile');
+    showLogin();
+  } catch (e) {
+    toast(e.message, { type: 'error' });
+  } finally { switching = false; }
+}
+
+setUnauthorizedHandler(() => {
+  if (!currentUser || switching) return;
+  clearSession();
+  showLogin(false, 'Сессия завершена. Войдите снова.');
+});
+
+async function checkWorkspace() {
+  const generation = epoch;
+  try {
+    const [meta, status] = await Promise.all([api.get('/meta'), api.get('/status')]);
+    if (generation !== epoch || !currentUser) return;
+    app.set({ meta, status });
+    working = true;
+    workingError = null;
+    resume();
+  } catch (e) {
+    if (generation !== epoch || !currentUser) return;
+    working = false;
+    workingError = e.status === 403 ? 'Нет доступа к рабочим разделам.' : 'Основной сервис недоступен. Авторизация и личный кабинет работают отдельно.';
+  }
+  renderStatusChip();
+  if (!['/profile', '/history'].includes(parseHash().path)) render();
+}
+
+function boot(user) {
+  currentUser = user;
   renderAccountBtn();
   root.replaceChildren(shell);
-
-  // Повторный вход только переключает демонстрационный аккаунт, не запускает
-  // повторно подписки и таймеры приложения.
-  if (initialized) {
-    render();
-    return;
+  if (!initialized) {
+    initialized = true;
+    app.subscribe(() => { renderStatusChip(); if (popover) mount(popover, ...popoverContent()); });
+    jobs.subscribe(renderJobChip);
+    jobEvents.on('finish', job => {
+      if (!currentUser) return;
+      const label = JOB_LABELS[job.kind] || 'Задача';
+      if (job.state === 'error') { toast(`${label}: ${job.error || 'ошибка'}`, { type: 'error' }); return; }
+      const target = (JOB_PAGES[job.kind] || '').split('?')[0];
+      if (target && target !== '#' + parseHash().path) toast(`${label}: готово`, { action: { label: 'Открыть', href: JOB_PAGES[job.kind] } });
+      if (working) refreshStatus().catch(() => {});
+    });
+    window.addEventListener('hashchange', render);
+    const refresh = () => { if (currentUser && working && !switching) refreshStatus().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+    setInterval(refresh, 60000);
   }
-  initialized = true;
   renderThemeBtn();
   renderStatusChip();
   renderJobChip();
-
-  app.subscribe(() => { renderStatusChip(); if (popover) mount(popover, ...popoverContent()); });
-  jobs.subscribe(renderJobChip);
-  jobEvents.on('finish', (job) => {
-    const label = JOB_LABELS[job.kind] || 'Задача';
-    if (job.state === 'error') {
-      toast(`${label}: ${job.error || 'ошибка'}`, { type: 'error' });
-      return;
-    }
-    const here = '#' + parseHash().path;
-    const target = (JOB_PAGES[job.kind] || '').split('?')[0];
-    if (target && target !== here) toast(`${label}: готово`, { action: { label: 'Открыть', href: JOB_PAGES[job.kind] } });
-    refreshStatus().catch(() => {});
-  });
-
-  try {
-    await Promise.all([loadMeta(), refreshStatus()]);
-  } catch (e) {
-    showFatal(e);
-    return;
-  }
-  resume();
-  window.addEventListener('hashchange', render);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshStatus().catch(() => {}); });
-  setInterval(() => refreshStatus().catch(() => {}), 60000);
   render();
+  checkWorkspace();
 }
 
-// Первый экран — локальная заглушка входа. Проверка пользователя пока не подключена.
-function showLogin(isSwitch = false) {
-  const loginInput = h('input', { class: 'input login__input', id: 'login-user', name: 'username', type: 'text', placeholder: 'Введите логин', autocomplete: 'username', value: isSwitch ? currentUser : '' });
-  const passwordInput = h('input', { class: 'input login__input', id: 'login-password', name: 'password', type: 'password', placeholder: 'Введите пароль', autocomplete: 'current-password' });
+function showLogin(isSwitch = false, message = '') {
+  const loginInput = h('input', { class: 'input login__input', id: 'login-user', name: 'username', type: 'text', placeholder: 'Введите логин', autocomplete: 'username', required: true, maxLength: 255, value: '' });
+  const passwordInput = h('input', { class: 'input login__input', id: 'login-password', name: 'password', type: 'password', placeholder: 'Введите пароль', autocomplete: 'current-password', required: true, maxLength: 1024 });
   const submit = h('button', { class: 'btn btn--primary btn--lg btn--block', type: 'submit' }, 'Войти', icon('arrow-right', 17));
-  const form = h('form', { class: 'login__form', onSubmit: (event) => {
+  const error = h('p', { class: 'field__hint', role: 'alert' }, message);
+  const form = h('form', { class: 'login__form', onSubmit: async (event) => {
     event.preventDefault();
-    // Заглушка: логин и пароль не отправляются и не проверяются.
-    boot(loginInput.value);
+    if (submit.disabled) return;
+    submit.disabled = true;
+    error.textContent = '';
+    try {
+      const user = await api.post('/auth/login', { login: loginInput.value.trim(), password: passwordInput.value });
+      passwordInput.value = '';
+      history.replaceState(null, '', '#/profile');
+      boot(user);
+    } catch (e) { error.textContent = e.message; passwordInput.value = ''; }
+    finally { submit.disabled = false; }
   } },
     h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Логин'), loginInput),
     h('label', { class: 'field' }, h('span', { class: 'field__label' }, 'Пароль'), passwordInput),
-    submit);
+    error, submit);
   const themeToggle = h('button', { class: 'iconbtn login__theme', type: 'button', 'aria-label': 'Переключить тему', title: 'Переключить тему', onClick: () => { toggleTheme(); mount(themeToggle, icon(getTheme() === 'dark' ? 'sun' : 'moon', 18)); } });
   mount(themeToggle, icon(getTheme() === 'dark' ? 'sun' : 'moon', 18));
   const login = h('main', { class: 'login' },
@@ -268,9 +317,14 @@ function showLogin(isSwitch = false) {
         h('span', { class: 'brand__text' }, h('span', { class: 'brand__name' }, 'DocAnalyzer'), h('span', { class: 'brand__sub' }, 'AMR / RMS'))),
       h('div', { class: 'login__heading' }, h('h1', null, isSwitch ? 'Сменить аккаунт' : 'Добро пожаловать'), h('p', null, isSwitch ? 'Введите логин другого пользователя, чтобы продолжить' : 'Войдите, чтобы продолжить работу с документацией')),
       form,
-      h('div', { class: 'login__notice' }, icon('info', 15), h('span', null, 'Демо-вход: поля пока не проверяются.'))),
+      h('div', { class: 'login__notice' }, icon('info', 15), h('span', null, 'Вход с учётной записью сервиса.'))),
     h('p', { class: 'login__footer' }, icon('shield-check', 15), 'DocAnalyzer AMR/RMS · локальный интерфейс'));
   root.replaceChildren(login);
 }
 
-showLogin();
+async function restoreSession() {
+  mount(root, h('p', { class: 'muted', role: 'status' }, 'Проверка сессии…'));
+  try { boot(await api.get('/auth/me')); }
+  catch (e) { showLogin(false, e.status === 401 ? '' : e.message); }
+}
+restoreSession();

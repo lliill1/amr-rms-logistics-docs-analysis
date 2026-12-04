@@ -32,8 +32,17 @@ function buildUrl(path, query) {
   return url;
 }
 
+let unauthorizedHandler = () => {};
+let sessionGeneration = 0;
+export function setUnauthorizedHandler(handler) { unauthorizedHandler = handler; }
+export function resetApiSession() { sessionGeneration++; }
+function checkUnauthorized(status, path, generation) {
+  if (status === 401 && generation === sessionGeneration && !['/auth/login', '/auth/logout'].includes(path)) unauthorizedHandler();
+}
+
 async function request(method, path, { body, query } = {}) {
-  const opts = { method, headers: { Accept: 'application/json' } };
+  const generation = sessionGeneration;
+  const opts = { method, credentials: 'same-origin', headers: { Accept: 'application/json' } };
   if (body !== undefined) {
     opts.headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(body);
@@ -44,10 +53,12 @@ async function request(method, path, { body, query } = {}) {
   } catch {
     throw new ApiError('Нет связи с сервером. Проверьте, что server.py запущен.', 0);
   }
+  if (generation !== sessionGeneration) throw new ApiError('Сессия изменена');
   if (res.status === 204) return null;
   const isJson = (res.headers.get('content-type') || '').includes('json');
   const data = isJson ? await res.json().catch(() => null) : await res.text().catch(() => '');
-  if (!res.ok) throw new ApiError(errorText(data, res.status), res.status, data);
+  if (generation !== sessionGeneration) throw new ApiError('Сессия изменена');
+  if (!res.ok) { checkUnauthorized(res.status, path, generation); throw new ApiError(errorText(data, res.status), res.status, data); }
   return data;
 }
 
@@ -59,6 +70,7 @@ export const api = {
 
   /** Загрузка zip с прогрессом (fetch не умеет отдавать прогресс отправки). */
   upload(path, file, onProgress) {
+    const generation = sessionGeneration;
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
       xhr.open('POST', buildUrl(path).toString());
@@ -68,8 +80,9 @@ export const api = {
       };
       xhr.onerror = () => reject(new ApiError('Нет связи с сервером. Проверьте, что server.py запущен.', 0));
       xhr.onload = () => {
+        if (generation !== sessionGeneration) { reject(new ApiError('Сессия изменена')); return; }
         if (xhr.status >= 200 && xhr.status < 300) resolve(xhr.response);
-        else reject(new ApiError(errorText(xhr.response, xhr.status), xhr.status, xhr.response));
+        else { checkUnauthorized(xhr.status, path, generation); reject(new ApiError(errorText(xhr.response, xhr.status), xhr.status, xhr.response)); }
       };
       const form = new FormData();
       form.append('file', file, file.name);

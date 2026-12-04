@@ -12,9 +12,10 @@ from core.facts import KINDS
 from core.vocab import load_vocab
 
 router = APIRouter()
+public_router = APIRouter()
 
 
-@router.get("/health")
+@public_router.get("/health")
 def health():
     return {"ok": True}
 

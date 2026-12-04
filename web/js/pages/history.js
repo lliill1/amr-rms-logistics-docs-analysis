@@ -1,13 +1,17 @@
+import { api } from '../api.js';
 import { button, emptyState, pill } from '../components.js';
 import { h } from '../dom.js';
 import { icon } from '../icons.js';
 
-const DEMO_EVENTS = [
-  { id: 1, date: '26.11.2026', time: '16:42:18', type: 'report', category: 'Отчёт', title: 'Сформирован итоговый отчёт', details: 'Сводный отчёт по анализу архива документов', target: 'report.pdf', status: 'Готово', tone: 'success', icon: 'file-text' },
-  { id: 2, date: '26.11.2026', time: '16:18:04', type: 'analysis', category: 'Анализ', title: 'Выполнен анализ документов', details: 'Извлечение фактов, требований и связей между документами', target: 'Демонстрационный архив · 18 файлов', status: 'Завершено', tone: 'success', icon: 'scan-line' },
-  { id: 3, date: '26.11.2026', time: '15:53:41', type: 'files', category: 'Файлы', title: 'Добавлен архив документов', details: 'Файлы подготовлены к обработке и индексированию', target: 'project_docs.zip', status: 'Загружено', tone: 'info', icon: 'folder-archive' },
-  { id: 4, date: '26.11.2026', time: '15:49:12', type: 'analysis', category: 'Анализ', title: 'Проверены требования и факты', details: 'Сформирован список найденных фактов и замечаний', target: '12 фактов · 3 замечания', status: 'Завершено', tone: 'warning', icon: 'list-checks' },
-];
+function formatEvent(item) {
+  const date = new Date(item.at);
+  const category = { files: 'Файлы', analysis: 'Анализ', report: 'Отчёт' }[item.type] || item.type;
+  const iconName = { files: 'folder-archive', analysis: 'scan-line', report: 'file-text' }[item.type] || 'activity';
+  return { ...item, date: date.toLocaleDateString('ru-RU'), time: date.toLocaleTimeString('ru-RU'), category,
+    details: category, target: item.target || '—', icon: iconName,
+    status: { done: 'Завершено', error: 'Ошибка', unknown: 'Неизвестно' }[item.status] || 'Неизвестно',
+    tone: { done: 'success', error: 'warning' }[item.status] || 'neutral' };
+}
 
 const FILTERS = [
   { value: 'all', label: 'Все события' },
@@ -31,18 +35,32 @@ function eventRow(event) {
 export function createHistoryPage() {
   let selected = 'all';
   let search = '';
+  let offset = 0;
+  const limit = 50;
+  let revision = 0;
+  let alive = true;
+  let timer;
+  const total = h('strong', null, '—');
+  const analysis = h('strong', null, '—');
+  const reports = h('strong', null, '—');
+  const statsError = h('p', { class: 'field__hint', role: 'status' });
+  api.get('/profile/stats').then(data => { if (alive) { total.textContent = data.total; analysis.textContent = data.analysis; reports.textContent = data.reports_generated; } }).catch(e => { if (alive) statsError.textContent = e.message; });
 
-  const searchInput = h('input', { class: 'input history-search__input', type: 'search', placeholder: 'Поиск по событиям…', 'aria-label': 'Поиск по журналу', onInput: (event) => { search = event.target.value.toLocaleLowerCase('ru-RU'); renderRows(); } });
+  const searchInput = h('input', { class: 'input history-search__input', type: 'search', maxLength: 200, placeholder: 'Поиск по событиям…', 'aria-label': 'Поиск по журналу', onInput: (event) => { search = event.target.value; offset = 0; revision++; clearTimeout(timer); timer = setTimeout(renderRows, 300); } });
   const searchBox = h('label', { class: 'history-search' }, icon('search', 17), searchInput);
   const filterButtons = new Map();
   const filters = h('div', { class: 'history-filters', role: 'group', 'aria-label': 'Фильтр журнала' },
     FILTERS.map((filter) => {
-      const btn = h('button', { class: `history-filter${filter.value === selected ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(filter.value === selected), onClick: () => { selected = filter.value; renderRows(); updateFilters(); } }, filter.label);
+      const btn = h('button', { class: `history-filter${filter.value === selected ? ' is-active' : ''}`, type: 'button', 'aria-pressed': String(filter.value === selected), onClick: () => { selected = filter.value; offset = 0; renderRows(); updateFilters(); } }, filter.label);
       filterButtons.set(filter.value, btn);
       return btn;
     }));
   const rows = h('div', { class: 'history-list' });
 
+  const prev = button({ label: 'Назад', variant: 'secondary', onClick: () => { offset = Math.max(0, offset - limit); renderRows(); } });
+  const next = button({ label: 'Далее', variant: 'secondary', onClick: () => { offset += limit; renderRows(); } });
+  const pageInfo = h('span', { class: 'muted', role: 'status' });
+  const pagination = h('div', { class: 'row', style: { gap: '12px', justifyContent: 'center' } }, prev, pageInfo, next);
   function updateFilters() {
     filterButtons.forEach((btn, value) => {
       const active = value === selected;
@@ -51,13 +69,24 @@ export function createHistoryPage() {
     });
   }
 
-  function renderRows() {
-    const filtered = DEMO_EVENTS.filter((event) => {
-      const matchesType = selected === 'all' || event.type === selected;
-      const haystack = `${event.title} ${event.details} ${event.target} ${event.category}`.toLocaleLowerCase('ru-RU');
-      return matchesType && haystack.includes(search);
-    });
-    rows.replaceChildren(...(filtered.length ? filtered.map(eventRow) : [emptyState({ icon: 'search', title: 'Ничего не найдено', text: 'Измените поисковый запрос или выберите другой фильтр.' })]));
+  async function renderRows() {
+    clearTimeout(timer);
+    const request = ++revision;
+    prev.disabled = next.disabled = true;
+    pageInfo.textContent = '';
+    rows.replaceChildren(h('p', { class: 'muted', role: 'status' }, 'Загрузка…'));
+    try {
+      const data = await api.get('/profile/history', { type: selected, q: search.trim(), limit, offset });
+      if (!alive || request !== revision) return;
+      if (offset > 0 && !data.items.length && data.total > 0) { offset = Math.floor((data.total - 1) / limit) * limit; renderRows(); return; }
+      rows.replaceChildren(...(data.items.length ? data.items.map(item => eventRow(formatEvent(item))) : [emptyState({ icon: 'search', title: 'Нет событий', text: 'В журнале пока нет записей по выбранным условиям.' })]));
+      pageInfo.textContent = data.total ? `${offset + 1}–${offset + data.items.length} из ${data.total}` : '0 событий';
+      prev.disabled = offset === 0;
+      next.disabled = offset + data.items.length >= data.total;
+    } catch (e) {
+      if (!alive || request !== revision) return;
+      rows.replaceChildren(emptyState({ icon: 'triangle-alert', title: 'Не удалось загрузить журнал', text: e.message, action: button({ label: 'Повторить', onClick: renderRows }) }));
+    }
   }
 
   renderRows();
@@ -71,17 +100,17 @@ export function createHistoryPage() {
       h('div', { class: 'page-head__aside' },
         button({ label: 'В личный кабинет', icon: 'user-round', variant: 'secondary', onClick: () => { location.hash = '#/profile'; } }))),
     h('div', { class: 'history-summary' },
-      h('div', { class: 'history-summary__item' }, icon('activity', 17), h('div', null, h('strong', null, '04'), h('span', null, 'события в примере'))),
-      h('div', { class: 'history-summary__item' }, icon('scan-line', 17), h('div', null, h('strong', null, '02'), h('span', null, 'операции анализа'))),
-      h('div', { class: 'history-summary__item' }, icon('file-text', 17), h('div', null, h('strong', null, '01'), h('span', null, 'сформированный отчёт')))),
+      h('div', { class: 'history-summary__item' }, icon('activity', 17), h('div', null, total, h('span', null, 'события'))),
+      h('div', { class: 'history-summary__item' }, icon('scan-line', 17), h('div', null, analysis, h('span', null, 'операции анализа'))),
+      h('div', { class: 'history-summary__item' }, icon('file-text', 17), h('div', null, reports, h('span', null, 'сформированный отчёт')))),
     h('section', { class: 'card history-card' },
       h('div', { class: 'history-card__head' },
-        h('div', null, h('div', { class: 'card__title' }, 'Последние действия'), h('div', { class: 'card__sub' }, 'Демонстрационные записи журнала')),
-        pill('Пример данных', 'info', { dot: true, sm: true })),
+        h('div', null, h('div', { class: 'card__title' }, 'Последние действия'), h('div', { class: 'card__sub' }, 'Личные события из PostgreSQL')),
+        pill('Личная история', 'info', { dot: true, sm: true })),
       h('div', { class: 'history-toolbar' }, searchBox, filters),
-      rows),
+      rows, pagination, statsError),
     h('div', { class: 'history-disclaimer' }, icon('info', 16),
-      h('span', null, 'Журнал пока работает как макет: записи не загружаются из PostgreSQL и не сохраняются после обновления страницы.')));
+      h('span', null, 'Отображаются ваши рабочие события. Вход и выход из аккаунта в эту историю не включаются.')));
 
-  return { el, destroy() {} };
+  return { el, destroy() { alive = false; revision++; clearTimeout(timer); } };
 }

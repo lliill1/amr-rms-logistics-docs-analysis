@@ -7,6 +7,7 @@ from core.db import one, rows
 from core.facts import ALL_KINDS, pending_chunks, pending_counts, run_extraction
 
 from .. import schemas
+from ..audit import get_audit_actor, wrap_job
 from ..deps import get_conn, get_state, reject_nulls
 from ..schemas import ConfirmRequest, ExtractionRequest, QuestionCreate, QuestionPatch, RequirementPatch
 from ..state import AppState
@@ -38,7 +39,8 @@ def pending(state: AppState = Depends(get_state), conn=Depends(get_conn)):
 
 
 @router.post("/extraction/run", status_code=202)
-def run_extraction_job(body: ExtractionRequest, state: AppState = Depends(get_state), conn=Depends(get_conn)):
+def run_extraction_job(body: ExtractionRequest, state: AppState = Depends(get_state), conn=Depends(get_conn),
+                       actor=Depends(get_audit_actor)):
     llm = state.llm_or_none()
     if llm is None:
         raise HTTPException(409, "Для извлечения нужна запущенная Ollama с моделью.")
@@ -58,7 +60,7 @@ def run_extraction_job(body: ExtractionRequest, state: AppState = Depends(get_st
         finally:
             job_conn.close()
 
-    return state.jobs.start("extraction", run).to_dict()
+    return state.jobs.start("extraction", wrap_job(actor, "web.analysis.extraction", run)).to_dict()
 
 
 # ---------- требования ----------

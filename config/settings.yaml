@@ -11,6 +11,15 @@ database:
   # Если пусто, используется локальный SQLite из paths.db_file.
   url: ""
 
+auth:
+  # required: PostgreSQL и обязательные серверные сессии.
+  # legacy_local: явный старый режим SQLite (только локальный доверенный запуск).
+  mode: required
+  session_ttl_seconds: 86400
+  # Временный доступ ОДНОГО доверенного оператора к общим данным старого API.
+  # Пусто = старые операции закрыты всем до внедрения проектной изоляции.
+  legacy_operator_login: ""
+
 llm:
   # Ollama: https://ollama.com (есть установщик для Windows)
   base_url: http://localhost:11434

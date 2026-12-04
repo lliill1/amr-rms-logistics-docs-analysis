@@ -15,6 +15,13 @@ export const jobs = createStore({ job: null, results: {} });
 export const jobEvents = createBus();
 
 let timer = null;
+let generation = 0;
+export function resetJobs() {
+  generation++;
+  clearTimeout(timer);
+  timer = null;
+  jobs.set({ job: null, results: {} });
+}
 
 export function jobPercent(job) {
   const stages = job?.stages || [];
@@ -25,8 +32,10 @@ export function jobPercent(job) {
 
 async function poll(id) {
   clearTimeout(timer);
+  const currentGeneration = generation;
   try {
     const job = await api.get(`/jobs/${id}`);
+    if (currentGeneration !== generation) return;
     const prev = jobs.get().job;
     jobs.set({ job });
     if (job.state === 'running') {
@@ -35,7 +44,8 @@ async function poll(id) {
       jobs.set((s) => ({ results: { ...s.results, [job.kind]: job } }));
       if (!prev || prev.id !== job.id || prev.state === 'running') jobEvents.emit('finish', job);
     }
-  } catch {
+  } catch (e) {
+    if (currentGeneration !== generation || [401, 403, 404].includes(e.status)) return;
     timer = setTimeout(() => poll(id), 2000); // сервер мог на секунду отвлечься
   }
 }
@@ -47,21 +57,23 @@ export function track(job) {
 
 /** Запустить задачу через API и начать следить. При занятости сервера — подхватываем уже идущую. */
 export async function startJob(starter) {
+  const currentGeneration = generation;
   try {
     const job = await starter();
-    track(job);
+    if (currentGeneration === generation) track(job);
     return job;
   } catch (e) {
-    if (e.status === 409) await resume();
+    if (currentGeneration === generation && e.status === 409) await resume();
     throw e;
   }
 }
 
 /** После перезагрузки страницы подхватываем задачу, которая ещё идёт на сервере. */
 export async function resume() {
+  const currentGeneration = generation;
   try {
     const job = await api.get('/jobs/current');
-    if (job && job.state === 'running') track(job);
+    if (currentGeneration === generation && job && job.state === 'running') track(job);
   } catch { /* сервер недоступен — покажем ошибку в другом месте */ }
 }
 
