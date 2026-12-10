@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 
-from core.db import _PostgresConnection, one, rows
+from core.db import one, rows
 
 COOKIE = "docanalyzer_session"
 PASSWORD_HASHER = PasswordHasher()  # Argon2id
@@ -46,16 +46,14 @@ class AuthConfig:
             raise RuntimeError("Неизвестный auth.mode")
         return cls(mode, ttl, operator)
 
-
 def connect_existing(settings):
-    """Только подключение: не вызывает db.connect и создание/миграцию схемы."""
-    import psycopg
-    from psycopg.rows import dict_row
+    """Подключение через общий пул (core.db.connect). Схема уже проверена при создании пула."""
+    from core.db import connect
 
     url = settings.database_url
     if not url or not url.lower().startswith(("postgresql://", "postgres://")):
         raise RuntimeError("Необходимо подключение к PostgreSQL")
-    return _PostgresConnection(psycopg.connect(url, row_factory=dict_row))
+    return connect(url)
 
 
 def check_schema(conn):

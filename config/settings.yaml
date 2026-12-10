@@ -19,7 +19,7 @@ auth:
   session_ttl_seconds: 86400
   # Временный доступ ОДНОГО доверенного оператора к общим данным старого API.
   # Пусто = старые операции закрыты всем до внедрения проектной изоляции.
-  legacy_operator_login: ""
+  legacy_operator_login: ad
 
 server:
   heavy_jobs: true
