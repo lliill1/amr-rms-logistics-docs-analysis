@@ -1,0 +1,20 @@
+# Production overrides; no secrets. Copy to config/settings.local.yaml.
+auth:
+  mode: required
+  session_ttl_seconds: 86400
+  legacy_operator_login: ""
+  expose_docs: false
+server:
+  heavy_jobs: false
+llm:
+  enabled: false
+search:
+  use_vectors: false
+ocr:
+  enabled: false
+paths:
+  data_dir: /var/lib/docanalyzer
+  output_dir: /var/lib/docanalyzer/out
+  db_file: /var/lib/docanalyzer/docanalyzer.sqlite
+database:
+  url: ""

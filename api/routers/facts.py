@@ -8,7 +8,7 @@ from core.facts import ALL_KINDS, pending_chunks, pending_counts, run_extraction
 
 from .. import schemas
 from ..audit import get_audit_actor, wrap_job
-from ..deps import get_conn, get_state, reject_nulls
+from ..deps import require_heavy_jobs, get_conn, get_state, reject_nulls
 from ..schemas import ConfirmRequest, ExtractionRequest, QuestionCreate, QuestionPatch, RequirementPatch
 from ..state import AppState
 
@@ -38,7 +38,7 @@ def pending(state: AppState = Depends(get_state), conn=Depends(get_conn)):
             "any": max(by_kind.values()) if by_kind else 0, "model_available": state.llm_or_none() is not None}
 
 
-@router.post("/extraction/run", status_code=202)
+@router.post("/extraction/run", dependencies=[Depends(require_heavy_jobs)], status_code=202)
 def run_extraction_job(body: ExtractionRequest, state: AppState = Depends(get_state), conn=Depends(get_conn),
                        actor=Depends(get_audit_actor)):
     llm = state.llm_or_none()

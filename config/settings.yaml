@@ -15,12 +15,17 @@ auth:
   # required: PostgreSQL и обязательные серверные сессии.
   # legacy_local: явный старый режим SQLite (только локальный доверенный запуск).
   mode: required
+  expose_docs: true
   session_ttl_seconds: 86400
   # Временный доступ ОДНОГО доверенного оператора к общим данным старого API.
   # Пусто = старые операции закрыты всем до внедрения проектной изоляции.
   legacy_operator_login: ""
 
+server:
+  heavy_jobs: true
+
 llm:
+  enabled: true
   # Ollama: https://ollama.com (есть установщик для Windows)
   base_url: http://localhost:11434
   chat_model: qwen3:8b       # при видеокарте NVIDIA 8+ ГБ можно попробовать qwen3:14b

@@ -24,7 +24,7 @@ def health():
 def status(refresh: bool = False, state: AppState = Depends(get_state)):
     s = state.llm_status(refresh=refresh)
     llm = state.llm
-    kind = "ok" if s["ok"] else ("unreachable" if s.get("error") else "missing_models")
+    kind = "disabled" if not state.settings.get("llm.enabled", True) else ("ok" if s["ok"] else ("unreachable" if s.get("error") else "missing_models"))
     return {
         "state": kind,
         "ok": s["ok"],

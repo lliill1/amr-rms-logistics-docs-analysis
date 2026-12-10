@@ -1,0 +1,17 @@
+# Заменить имя на согласованное внутреннее DNS-имя.
+docanalyzer.example.internal {
+    tls internal
+    encode gzip
+    request_body {
+        max_size 10MB
+    }
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy no-referrer
+    }
+    # Дополнительная защита, даже если приложение не поддерживает expose_docs.
+    @api_docs path /docs /docs/* /redoc /redoc/* /openapi.json /api/docs /api/docs/* /api/redoc /api/redoc/* /api/openapi.json
+    respond @api_docs 404
+    reverse_proxy 127.0.0.1:8000
+}

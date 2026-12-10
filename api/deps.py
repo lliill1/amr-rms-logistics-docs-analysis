@@ -77,3 +77,9 @@ def require_permission(permission_code: str):
             raise HTTPException(403, "Недостаточно прав")
         return member
     return check
+
+
+def require_heavy_jobs(request: Request) -> None:
+    """Server policy: reject before file writes or starting background work."""
+    if not request.app.state.core.settings.get("server.heavy_jobs", True):
+        raise HTTPException(403, "Тяжёлые операции отключены настройками сервера")

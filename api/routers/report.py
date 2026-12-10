@@ -9,7 +9,7 @@ from fastapi.responses import FileResponse
 from core import report
 from core.db import one
 
-from ..deps import get_conn, get_state
+from ..deps import require_heavy_jobs, get_conn, get_state
 from ..audit import get_audit_actor, record
 from ..schemas import DocxRequest
 from ..state import AppState
@@ -86,7 +86,7 @@ def _require_docs(conn) -> None:
         raise HTTPException(409, "Архив пуст: сначала загрузите документы.")
 
 
-@router.post("/report/docx")
+@router.post("/report/docx", dependencies=[Depends(require_heavy_jobs)])
 def make_docx(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     _require_docs(conn)
     try:
@@ -99,7 +99,7 @@ def make_docx(body: DocxRequest, state: AppState = Depends(get_state), conn=Depe
     return result
 
 
-@router.post("/report/xlsx")
+@router.post("/report/xlsx", dependencies=[Depends(require_heavy_jobs)])
 def make_xlsx(state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     _require_docs(conn)
     try:
@@ -112,7 +112,7 @@ def make_xlsx(state: AppState = Depends(get_state), conn=Depends(get_conn), acto
     return result
 
 
-@router.post("/report/diagrams")
+@router.post("/report/diagrams", dependencies=[Depends(require_heavy_jobs)])
 def make_diagrams(body: DocxRequest, state: AppState = Depends(get_state), conn=Depends(get_conn), actor=Depends(get_audit_actor)):
     """Архив схем в редактируемом виде: draw.io, SVG, Mermaid, PNG."""
     _require_docs(conn)
