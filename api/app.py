@@ -23,8 +23,12 @@ WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
 
 def create_app(settings: Settings | None = None, llm: Any = None) -> FastAPI:
-    app = FastAPI(title="DocAnalyzer AMR/RMS", docs_url="/api/docs", openapi_url="/api/openapi.json")
     settings = settings or load_settings()
+    expose_docs = settings.get("auth.expose_docs", True)
+    app = FastAPI(title="DocAnalyzer AMR/RMS",
+                  docs_url="/api/docs" if expose_docs else None,
+                  openapi_url="/api/openapi.json" if expose_docs else None,
+                  redoc_url="/redoc" if expose_docs else None)
     app.state.auth_config = AuthConfig.from_settings(settings)
     app.state.auth_connect = lambda: connect_existing(settings)
     app.state.login_limiter = LoginLimiter()

@@ -1,0 +1,20 @@
+[Unit]
+Description=DocAnalyzer API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=docapi
+Group=docapi
+WorkingDirectory=/opt/docanalyzer
+EnvironmentFile=/etc/docanalyzer.env
+ExecStart=/opt/docanalyzer/.venv/bin/uvicorn api.app:create_app --factory --host 127.0.0.1 --port 8000 --proxy-headers --forwarded-allow-ips 127.0.0.1 --workers 1
+Restart=always
+RestartSec=5
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
