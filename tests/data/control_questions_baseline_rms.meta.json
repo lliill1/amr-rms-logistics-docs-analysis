@@ -1,0 +1,14 @@
+{
+  "description": "Эталон поиска фрагментов для режима RMS (без LLM, only_current=True, use_vectors=False)",
+  "source_archive": "демо-архив scripts/make_demo_archive.py (вымышленные документы для проверки сервиса)",
+  "note": "Перед регрессией на архиве заказчика переснимите эталон: python scripts/snapshot_search_baseline.py",
+  "search_params": {
+    "only_current": true,
+    "use_vectors": false,
+    "top_k_from_settings": true,
+    "max_per_document_from_settings": true,
+    "llm": null
+  },
+  "questions": 10,
+  "non_empty": 10
+}
