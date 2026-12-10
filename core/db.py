@@ -3,7 +3,9 @@ from __future__ import annotations
 
 import re
 import sqlite3
+import threading
 from pathlib import Path
+from typing import Any
 
 SCHEMA = """
 PRAGMA foreign_keys = ON;
@@ -345,7 +347,6 @@ CREATE TABLE IF NOT EXISTS runs (
 );
 """
 
-
 def _postgres_sql(sql: str) -> str:
     """Переводит SQLite placeholders и время к синтаксису PostgreSQL."""
     out = []
@@ -383,17 +384,64 @@ def _postgres_sql(sql: str) -> str:
     return re.sub(r"datetime\(\s*'now'\s*\)", "CURRENT_TIMESTAMP", "".join(out), flags=re.IGNORECASE)
 
 
+_POOLS: dict[str, Any] = {}
+_POOLS_LOCK = threading.Lock()
+
+
 class _PostgresConnection:
+    """Обёртка над соединением PostgreSQL. close() возвращает соединение в пул."""
+
     dialect = "postgresql"
 
-    def __init__(self, connection):
+    def __init__(self, connection, pool=None):
         self._connection = connection
+        self._pool = pool
+        self._closed = False
 
     def execute(self, sql, params=()):
         return self._connection.execute(_postgres_sql(sql), params)
 
     def executemany(self, sql, seq_of_params):
         return self._connection.cursor().executemany(_postgres_sql(sql), seq_of_params)
+
+    def commit(self):
+        return self._connection.commit()
+
+    def rollback(self):
+        return self._connection.rollback()
+
+    def close(self):
+        if self._closed:
+            return
+        self._closed = True
+        if self._pool is not None:
+            try:
+                self._connection.rollback()
+            except Exception:
+                pass
+            try:
+                self._connection.execute("RESET statement_timeout")
+                self._connection.commit()
+            except Exception:
+                try:
+                    self._connection.rollback()
+                except Exception:
+                    pass
+            self._pool.putconn(self._connection)
+        else:
+            self._connection.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, exc_type, exc, tb):
+        if exc_type is not None:
+            try:
+                self.rollback()
+            except Exception:
+                pass
+        self.close()
+        return False
 
     def __getattr__(self, name):
         return getattr(self._connection, name)
@@ -409,7 +457,8 @@ def connect(db_file: Path | str):
     conn = sqlite3.connect(str(db_file), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
-    conn.execute("PRAGMA journal_mode = WAL") if str(db_file) != ":memory:" else None
+    if str(db_file) != ":memory:":
+        conn.execute("PRAGMA journal_mode = WAL")
     conn.executescript(SCHEMA)
     _migrate(conn)
     return conn
@@ -449,41 +498,90 @@ def _missing_postgres_app_schema(conn) -> list[str]:
     return missing
 
 
-def _connect_postgres(database_url: str):
-    try:
-        import psycopg
-        from psycopg.rows import dict_row
-    except ImportError as exc:
-        raise RuntimeError("Для PostgreSQL установите зависимости проекта: pip install -r requirements.txt") from exc
+def _ensure_postgres_schema(conn) -> None:
+    """Проверка/создание прикладной схемы. Вызывается один раз при создании пула."""
+    table = conn.execute(
+        "SELECT to_regclass('public.documents') IS NOT NULL AS exists"
+    ).fetchone()
+    if not table or not table["exists"]:
+        for statement in POSTGRES_SCHEMA.split(";"):
+            if statement.strip():
+                conn.execute(statement)
+        conn.commit()
+        return
+    missing = _missing_postgres_app_schema(conn)
+    if missing:
+        raise RuntimeError(
+            "Схема PostgreSQL не соответствует приложению DocAnalyzer. "
+            "Запустите scripts/prepare_postgres_for_app.sql от владельца базы "
+            "перед запуском приложения. Отсутствуют: "
+            + ", ".join(missing)
+        )
 
-    connection = psycopg.connect(database_url, row_factory=dict_row)
-    conn = _PostgresConnection(connection)
-    try:
-        table = conn.execute(
-            "SELECT to_regclass('public.documents') IS NOT NULL AS exists"
-        ).fetchone()
-        if not table or not table["exists"]:
-            for statement in POSTGRES_SCHEMA.split(";"):
-                if statement.strip():
-                    conn.execute(statement)
-            conn.commit()
+
+def _get_pool(database_url: str):
+    """Синглтон ConnectionPool на URL. Схема проверяется один раз при создании."""
+    with _POOLS_LOCK:
+        pool = _POOLS.get(database_url)
+        if pool is not None:
+            return pool
+
+        try:
+            from psycopg.rows import dict_row
+            from psycopg_pool import ConnectionPool
+        except ImportError as exc:
+            raise RuntimeError(
+                "Для PostgreSQL установите зависимости проекта: pip install -r requirements.txt"
+            ) from exc
+
+        kwargs = {
+            "conninfo": database_url,
+            "min_size": 1,
+            "max_size": 10,
+            "max_idle": 300.0,
+            "kwargs": {
+                "row_factory": dict_row,
+                "options": "-c statement_timeout=30000 -c idle_in_transaction_session_timeout=300000",
+            },
+            "check": ConnectionPool.check_connection,
+        }
+        pool = ConnectionPool(**kwargs)
+        pool.open(wait=True)
+
+        raw = pool.getconn()
+        try:
+            _ensure_postgres_schema(raw)
+        except Exception:
+            pool.putconn(raw)
+            pool.close()
+            raise
         else:
-            missing = _missing_postgres_app_schema(conn)
-            if missing:
-                raise RuntimeError(
-                    "Схема PostgreSQL не соответствует приложению DocAnalyzer. "
-                    "Запустите scripts/prepare_postgres_for_app.sql от владельца базы "
-                    "перед запуском приложения. Отсутствуют: "
-                    + ", ".join(missing)
-                )
-    except Exception:
-        conn.close()
-        raise
-    return conn
+            pool.putconn(raw)
+
+        _POOLS[database_url] = pool
+        return pool
+
+
+def _connect_postgres(database_url: str):
+    pool = _get_pool(database_url)
+    raw = pool.getconn()
+    return _PostgresConnection(raw, pool=pool)
+
+
+def close_all_pools() -> None:
+    """Закрыть все пулы (для lifespan FastAPI при остановке процесса)."""
+    with _POOLS_LOCK:
+        pools = list(_POOLS.values())
+        _POOLS.clear()
+    for pool in pools:
+        try:
+            pool.close()
+        except Exception:
+            pass
 
 
 def _migrate(conn: sqlite3.Connection) -> None:
-    """Доводит базу, созданную прежними версиями, до текущей схемы (CREATE IF NOT EXISTS колонок не добавляет)."""
+    """Доводит базу, созданную прежними версиями, до текущей схемы."""
     cols = {r[1] for r in conn.execute("PRAGMA table_info(documents)")}
     if "ocr_pages" not in cols:
         conn.execute("ALTER TABLE documents ADD COLUMN ocr_pages INTEGER DEFAULT 0")

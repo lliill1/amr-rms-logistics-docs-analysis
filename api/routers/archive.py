@@ -47,6 +47,8 @@ def _start_processing(state: AppState, src: Path, actor=None) -> dict:
     def run(progress):
         conn = state.connect()
         try:
+            if getattr(conn, "dialect", None) == "postgresql":
+                conn.execute("SET statement_timeout = 0")
             stats = pipeline.run_all(conn, state.settings, src, llm=llm, progress=progress)
         finally:
             conn.close()
@@ -86,6 +88,8 @@ def build_embeddings(state: AppState = Depends(get_state), actor=Depends(get_aud
     def run(progress):
         conn = state.connect()
         try:
+            if getattr(conn, "dialect", None) == "postgresql":
+                conn.execute("SET statement_timeout = 0")
             n = pipeline.build_embeddings(conn, llm, progress)
         finally:
             conn.close()

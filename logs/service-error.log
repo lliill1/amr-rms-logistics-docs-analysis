@@ -1,0 +1,1333 @@
+rolling back returned connection: <psycopg.Connection [INTRANS] (host=localhost user=postgres database=logistics-docs-analysis) at 0x17118aabfd0>
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 28.95 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+error connecting in 'pool-1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+Multiple connection attempts failed. All failures were:
+- host: 'localhost', port: '5432', hostaddr: '::1': connection failed: connection to server at "::1", port 5432 failed: Permission denied (0x0000271D/10013)
+	Is the server running on that host and accepting TCP/IP connections?
+- host: 'localhost', port: '5432', hostaddr: '127.0.0.1': connection failed: connection to server at "127.0.0.1", port 5432 failed: Connection refused (0x0000274D/10061)
+	Is the server running on that host and accepting TCP/IP connections?
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 797, in solve_dependencies
+    solved = await run_in_threadpool(call, **solved_result.values)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 52, in get_legacy_user
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 756, in solve_dependencies
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 783, in solve_dependencies
+    solved = await _solve_generator(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 670, in _solve_generator
+    return await stack.enter_async_context(cm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 635, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\concurrency.py", line 37, in contextmanager_in_threadpool
+    value = await run_in_threadpool(cm.__enter__)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 33, in get_auth_conn
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 215, in getconn
+    return self._getconn_with_check_loop(deadline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 227, in _getconn_with_check_loop
+    conn = self._getconn_unchecked(deadline - monotonic())
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 272, in _getconn_unchecked
+    conn = pos.wait(timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 939, in wait
+    raise self.error
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\protocols\http\httptools_impl.py", line 427, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 63, in __call__
+    return await self.app(scope, receive, send)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\applications.py", line 1221, in __call__
+    await super().__call__(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\applications.py", line 96, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 186, in __call__
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\telemetry\_asgi.py", line 164, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\_body_limit.py", line 80, in __call__
+    await self.app(scope, receive, send)
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 222, in __aexit__
+    await self.gen.athrow(typ, value, traceback)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 112, in create_collapsing_task_group
+    raise exc from exc.__cause__ or context
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_utils.py", line 105, in create_collapsing_task_group
+    yield tg
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 203, in __call__
+    response = await self.dispatch_func(request, call_next)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 61, in security
+    response = await call_next(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 179, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\base.py", line 149, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\routing.py", line 683, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 2965, in app
+    await route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1922, in handle
+    await self.original_router.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 3051, in handle
+    await included_router._handle_selected(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1951, in _handle_selected
+    await original_route.handle(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 1379, in handle
+    await effective_context.app(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 179, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 165, in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\routing.py", line 535, in app
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 756, in solve_dependencies
+    solved_result = await solve_dependencies(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 783, in solve_dependencies
+    solved = await _solve_generator(
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\dependencies\utils.py", line 670, in _solve_generator
+    return await stack.enter_async_context(cm)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 635, in enter_async_context
+    result = await _enter(cm)
+             ^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 204, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\fastapi\concurrency.py", line 37, in contextmanager_in_threadpool
+    value = await run_in_threadpool(cm.__enter__)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\starlette\concurrency.py", line 34, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\to_thread.py", line 65, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2779, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1124, in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dilya\AppData\Local\Programs\Python\Python311\Lib\contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\deps.py", line 33, in get_auth_conn
+    conn = request.app.state.auth_connect()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\api\app.py", line 41, in <lambda>
+    app.state.auth_connect = lambda: connect_existing(settings)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\auth.py", line 56, in connect_existing
+    return connect(url)
+           ^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 453, in connect
+    return _connect_postgres(db_value)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\core\db.py", line 567, in _connect_postgres
+    raw = pool.getconn()
+          ^^^^^^^^^^^^^^
+  File "D:\работа\1111\amr-rms-logistics-docs-analysis\.venv\Lib\site-packages\psycopg_pool\pool.py", line 219, in getconn
+    raise PoolTimeout(
+psycopg_pool.PoolTimeout: couldn't get a connection after 30.00 sec

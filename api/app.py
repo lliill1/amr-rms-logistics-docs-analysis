@@ -1,6 +1,8 @@
 """Сборка приложения: маршруты /api/* и (если есть) статический фронтенд из web/ на корневом адресе."""
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+
 from pathlib import Path
 from typing import Any
 
@@ -10,6 +12,7 @@ from fastapi.exception_handlers import request_validation_exception_handler
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from core.db import close_all_pools
 from core.config import Settings, load_settings
 from core.auth import AuthConfig, check_schema, connect_existing
 from .deps import get_legacy_user
@@ -21,11 +24,16 @@ from .state import AppState
 
 WEB_DIR = Path(__file__).resolve().parent.parent / "web"
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    yield
+    close_all_pools()
 
 def create_app(settings: Settings | None = None, llm: Any = None) -> FastAPI:
     settings = settings or load_settings()
     expose_docs = settings.get("auth.expose_docs", True)
     app = FastAPI(title="DocAnalyzer AMR/RMS",
+                  lifespan=lifespan,
                   docs_url="/api/docs" if expose_docs else None,
                   openapi_url="/api/openapi.json" if expose_docs else None,
                   redoc_url="/redoc" if expose_docs else None)

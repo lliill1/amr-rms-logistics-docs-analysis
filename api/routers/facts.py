@@ -53,6 +53,8 @@ def run_extraction_job(body: ExtractionRequest, state: AppState = Depends(get_st
     def run(progress):
         job_conn = state.connect()
         try:
+            if getattr(job_conn, "dialect", None) == "postgresql":
+                job_conn.execute("SET statement_timeout = 0")
             res = run_extraction(job_conn, state.settings, llm, kinds=kinds, limit=limit,
                                  progress=lambda done, total: progress("Извлечение фактов", done, total))
             res["kinds"] = kinds
