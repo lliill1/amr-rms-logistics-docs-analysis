@@ -77,5 +77,17 @@ def load_glossary() -> dict:
     return yaml.safe_load((CONFIG_DIR / "glossary.yaml").read_text(encoding="utf-8")) or {}
 
 
-def load_prompt(name: str) -> str:
+PROFILES = ("rms", "general")
+
+
+def load_prompt(name: str, profile: str = "rms") -> str:
+    """Загрузить промпт профиля; RMS сохраняет прежний путь и поведение."""
+    if profile not in PROFILES:
+        raise ValueError(f"Unknown analysis profile: {profile}")
+
+    if profile != "rms":
+        profile_path = CONFIG_DIR / "profiles" / profile / "prompts" / f"{name}.txt"
+        if profile_path.is_file():
+            return profile_path.read_text(encoding="utf-8")
+
     return (CONFIG_DIR / "prompts" / f"{name}.txt").read_text(encoding="utf-8")

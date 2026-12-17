@@ -7,16 +7,24 @@ import { icon } from '../icons.js';
 import { renderMarkdown } from '../markdown.js';
 import { approvalPill, sidePill } from '../labels.js';
 import { toast, toastError } from '../toast.js';
+import { getProfile } from '../profile-mode.js';
 
 const SCOPES = [
   { value: 'current', label: 'Только актуальные редакции' },
   { value: 'all', label: 'Все документы' },
 ];
-const EXAMPLES = [
-  'Какая система создаёт транспортное задание для AMR?',
-  'Чем отличаются редакции проектного решения?',
-  'Какие требования к безопасности предъявляются к AMR?',
-];
+const EXAMPLES = {
+  rms: [
+    'Какая система создаёт транспортное задание для AMR?',
+    'Чем отличаются редакции проектного решения?',
+    'Какие требования к безопасности предъявляются к AMR?',
+  ],
+  general: [
+    'Какие основные требования содержит документация?',
+    'Какие процессы описаны в документах?',
+    'Есть ли противоречия между документами?',
+  ],
+};
 
 // Последний ответ переживает переходы между экранами (как session_state в Streamlit)
 let last = null;
@@ -58,7 +66,7 @@ export function createAskPage() {
     submitBtn.disabled = true;
     renderLoading(question);
     try {
-      const res = await api.post('/ask', { question, only_current: st.scope === 'current' });
+      const res = await api.post('/ask', { question, only_current: st.scope === 'current', profile: getProfile() });
       last = { question, scope: st.scope, res };
       st.expanded = new Set(res.hits.slice(0, 2).map((x) => x.n));
     } catch (e) {
@@ -133,7 +141,7 @@ export function createAskPage() {
       mount(results, h('section', { class: 'card card--dashed' }, emptyState({
         icon: 'message-square-text', title: 'Спросите архив о чём угодно',
         text: 'Поиск идёт по словам и по смыслу, а ответ собирается только из найденных фрагментов со ссылками на документ и страницу.',
-        action: h('div', { class: 'chips', style: { justifyContent: 'center', marginTop: '10px' } }, EXAMPLES.map((q) =>
+        action: h('div', { class: 'chips', style: { justifyContent: 'center', marginTop: '10px' } }, EXAMPLES[getProfile()].map((q) =>
           h('button', { class: 'chip', type: 'button', onClick: () => { input.value = q; submit(q); } }, q))),
       })));
       return;

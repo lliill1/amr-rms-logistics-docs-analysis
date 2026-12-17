@@ -41,6 +41,7 @@ class DocumentPatch(BaseModel):
 class AskRequest(BaseModel):
     question: str = Field(min_length=1)
     only_current: bool = True
+    profile: Literal["rms", "general"] = "rms"
 
 
 class ExtractionRequest(BaseModel):
