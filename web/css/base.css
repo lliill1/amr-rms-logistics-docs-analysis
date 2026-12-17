@@ -214,6 +214,8 @@ code, kbd, pre {
   color: var(--accent-text);
 }
 
+.profile-switcher { width: auto; min-width: 154px; min-height: 38px; padding: 0 10px; font-size: 12px; }
+
 .topbar__right {
   display: flex;
   align-items: center;

@@ -14,14 +14,15 @@ import { createProfilePage } from './pages/profile.js';
 import { createReportPage } from './pages/report.js';
 import { createSystemsPage } from './pages/systems.js';
 import { getTheme, toggleTheme } from './theme.js';
+import { getProfile, setProfile, isProfileAllowed } from './profile-mode.js';
 import { toast } from './toast.js';
 
 const ROUTES = [
   { path: '/archive', label: 'Архив и обработка', create: createArchivePage },
   { path: '/ask', label: 'Вопросы к архиву', create: createAskPage },
-  { path: '/facts', label: 'Факты и ревью', create: createFactsPage },
-  { path: '/systems', label: 'Логистика и системы', create: createSystemsPage },
-  { path: '/report', label: 'Отчёт', create: createReportPage },
+  { path: '/facts', label: 'Факты и ревью', create: createFactsPage, profiles: ['rms'] },
+  { path: '/systems', label: 'Логистика и системы', create: createSystemsPage, profiles: ['rms'] },
+  { path: '/report', label: 'Отчёт', create: createReportPage, profiles: ['rms'] },
   { path: '/history', label: 'Журнал', create: createHistoryPage },
   { path: '/profile', label: 'Личный кабинет', create: createProfilePage },
 ];
@@ -37,9 +38,12 @@ function brandMark() {
   return svg;
 }
 
-const NAV_ROUTES = ROUTES.filter((r) => !['/history', '/profile'].includes(r.path));
-const nav = h('nav', { class: 'pillnav', 'aria-label': 'Разделы' },
-  NAV_ROUTES.map((r) => h('a', { class: 'pillnav__item', href: `#${r.path}`, dataset: { path: r.path } }, r.label)));
+const nav = h('nav', { class: 'pillnav', 'aria-label': 'Разделы' });
+function renderNav() {
+  const profile = getProfile();
+  const routes = ROUTES.filter((r) => !['/history', '/profile'].includes(r.path) && isProfileAllowed(r, profile));
+  mount(nav, routes.map((r) => h('a', { class: 'pillnav__item', href: `#${r.path}`, dataset: { path: r.path } }, r.label)));
+}
 
 // статус Ollama
 const statusDot = h('span', { class: 'statuschip__dot' });
@@ -147,6 +151,24 @@ let epoch = 0;
 let switching = false;
 let initialized = false;
 const view = h('main', { class: 'view', id: 'view', tabIndex: -1 });
+const profileSelect = h('select', {
+  class: 'input profile-switcher',
+  'aria-label': 'Режим аналитики',
+  title: 'Выбрать режим аналитики',
+  onChange: (event) => {
+    const next = event.target.value;
+    try { setProfile(next); } catch (e) { toast(e.message, { type: 'error' }); return; }
+    const { path } = parseHash();
+    const route = ROUTES.find((r) => r.path === path);
+    if (route && !isProfileAllowed(route, next)) location.hash = '#/ask';
+    renderNav();
+    render();
+  },
+},
+  h('option', { value: 'rms' }, 'Аналитика RMS'),
+  h('option', { value: 'general' }, 'Общая аналитика'));
+function syncProfileSelect() { profileSelect.value = getProfile(); }
+
 const accountLabel = h('span');
 const accountBtn = h('button', { class: 'btn btn--secondary account-btn', type: 'button', onClick: () => {
   if (parseHash().path === '/profile') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -162,7 +184,7 @@ const shell = h('div', { class: 'app' },
       h('span', { class: 'brand__mark' }, brandMark()),
       h('span', { class: 'brand__text' }, h('span', { class: 'brand__name' }, 'DocAnalyzer'), h('span', { class: 'brand__sub' }, 'AMR / RMS'))),
     nav,
-    h('div', { class: 'topbar__right' }, jobChip, statusWrap, accountBtn, themeBtn)),
+    h('div', { class: 'topbar__right' }, jobChip, profileSelect, statusWrap, accountBtn, themeBtn)),
   view,
   h('footer', { class: 'foot' }, icon('badge-check', 15), 'Документы обрабатываются только на этом компьютере'));
 
@@ -178,7 +200,14 @@ function parseHash() {
 function render() {
   if (!currentUser || switching) return;
   const { path, query } = parseHash();
-  const route = ROUTES.find((r) => r.path === path) || ROUTES[0];
+  const requestedRoute = ROUTES.find((r) => r.path === path);
+  if (requestedRoute && !isProfileAllowed(requestedRoute, getProfile())) {
+    location.hash = '#/ask';
+    return;
+  }
+  const route = requestedRoute || ROUTES[0];
+  renderNav();
+  syncProfileSelect();
   closeOverlay();
   closePopover();
   current?.destroy?.();
@@ -280,6 +309,8 @@ function boot(user) {
     setInterval(refresh, 60000);
   }
   renderThemeBtn();
+  renderNav();
+  syncProfileSelect();
   renderStatusChip();
   renderJobChip();
   render();

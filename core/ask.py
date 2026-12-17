@@ -38,7 +38,9 @@ def format_fragments(hits: list[Hit], max_chars: int = 1800) -> str:
     return "\n\n".join(parts)
 
 
-def ask(conn: sqlite3.Connection, settings: Settings, question: str, llm=None, only_current: bool = True) -> Answer:
+def ask(conn: sqlite3.Connection, settings: Settings, question: str, llm=None, only_current: bool = True, profile: str = "rms") -> Answer:
+    if profile not in ("rms", "general"):
+        raise ValueError(f"Unknown analysis profile: {profile}")
     hits = search(conn, question, llm=llm, top_k=int(settings.get("search.top_k", 6)),
                   only_current=only_current, use_vectors=bool(settings.get("search.use_vectors", True)),
                   max_per_doc=int(settings.get("search.max_per_document", 2)))
@@ -46,7 +48,7 @@ def ask(conn: sqlite3.Connection, settings: Settings, question: str, llm=None, o
         return Answer(text="В архиве не нашлось подходящих фрагментов. Попробуйте переформулировать вопрос.", hits=[])
     if llm is None:
         return Answer(text=None, hits=hits)
-    prompt = load_prompt("answer").format(question=question, fragments=format_fragments(hits))
+    prompt = load_prompt("answer", profile=profile).format(question=question, fragments=format_fragments(hits))
     try:
         return Answer(text=llm.chat(prompt), hits=hits)
     except Exception as e:  # noqa: BLE001

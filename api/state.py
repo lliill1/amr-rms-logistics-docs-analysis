@@ -17,7 +17,7 @@ STATUS_TTL = 30.0
 class AppState:
     def __init__(self, settings: Settings | None = None, llm: Any = None) -> None:
         self.settings = settings or load_settings()
-        self.llm = llm if llm is not None else OllamaClient.from_settings(self.settings)
+        self.llm = (llm if llm is not None else OllamaClient.from_settings(self.settings)) if self.settings.get("llm.enabled", True) else None
         self.jobs = JobManager()
         self._status: dict | None = None
         self._status_at = 0.0
@@ -32,6 +32,8 @@ class AppState:
         return db.connect(self.settings.database_target)
 
     def llm_status(self, refresh: bool = False) -> dict:
+        if self.llm is None:
+            return {"ok": False, "models": [], "missing": [], "error": "LLM отключена настройками сервера"}
         if refresh or self._status is None or time.time() - self._status_at > STATUS_TTL:
             fn = getattr(self.llm, "status", None)
             self._status = fn() if fn else {"ok": True, "models": [], "missing": [], "error": None}

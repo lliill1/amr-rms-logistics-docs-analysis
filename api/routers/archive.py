@@ -11,7 +11,7 @@ from core.db import one, rows
 
 from .. import schemas
 from ..audit import get_audit_actor, wrap_job, operation
-from ..deps import get_conn, get_state, reject_nulls
+from ..deps import require_heavy_jobs, get_conn, get_state, reject_nulls
 from ..schemas import DocumentPatch, ProcessRequest
 from ..state import AppState
 
@@ -47,6 +47,8 @@ def _start_processing(state: AppState, src: Path, actor=None) -> dict:
     def run(progress):
         conn = state.connect()
         try:
+            if getattr(conn, "dialect", None) == "postgresql":
+                conn.execute("SET statement_timeout = 0")
             stats = pipeline.run_all(conn, state.settings, src, llm=llm, progress=progress)
         finally:
             conn.close()
@@ -55,7 +57,7 @@ def _start_processing(state: AppState, src: Path, actor=None) -> dict:
     return state.jobs.start("process", wrap_job(actor, "web.archive.process", run, src.name)).to_dict()
 
 
-@router.post("/archive/process", status_code=202)
+@router.post("/archive/process", dependencies=[Depends(require_heavy_jobs)], status_code=202)
 def process_path(body: ProcessRequest, state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     src = Path(body.path.strip().strip('"'))
     if not src.exists():
@@ -63,7 +65,7 @@ def process_path(body: ProcessRequest, state: AppState = Depends(get_state), act
     return _start_processing(state, src, actor)
 
 
-@router.post("/archive/upload", status_code=202)
+@router.post("/archive/upload", dependencies=[Depends(require_heavy_jobs)], status_code=202)
 def upload_zip(file: UploadFile = File(...), state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     name = Path(file.filename or "").name
     if not name.lower().endswith(".zip"):
@@ -77,7 +79,7 @@ def upload_zip(file: UploadFile = File(...), state: AppState = Depends(get_state
     return _start_processing(state, src, actor)
 
 
-@router.post("/archive/embeddings", status_code=202)
+@router.post("/archive/embeddings", dependencies=[Depends(require_heavy_jobs)], status_code=202)
 def build_embeddings(state: AppState = Depends(get_state), actor=Depends(get_audit_actor)):
     llm = state.llm_or_none()
     if llm is None:
@@ -86,6 +88,8 @@ def build_embeddings(state: AppState = Depends(get_state), actor=Depends(get_aud
     def run(progress):
         conn = state.connect()
         try:
+            if getattr(conn, "dialect", None) == "postgresql":
+                conn.execute("SET statement_timeout = 0")
             n = pipeline.build_embeddings(conn, llm, progress)
         finally:
             conn.close()
