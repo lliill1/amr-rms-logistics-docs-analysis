@@ -1,1 +1,0 @@
-rolling back returned connection: <psycopg.Connection [INTRANS] (host=127.0.0.1 user=postgres database=docanalyzer_test) at 0x2aff11d57f0>
