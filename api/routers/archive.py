@@ -90,7 +90,9 @@ def build_embeddings(state: AppState = Depends(get_state), actor=Depends(get_aud
         try:
             if getattr(conn, "dialect", None) == "postgresql":
                 conn.execute("SET statement_timeout = 0")
-            n = pipeline.build_embeddings(conn, llm, progress)
+            n = pipeline.build_embeddings(
+                conn, llm, progress, int(state.settings.get("llm.embed_max_chars", 6000))
+            )
         finally:
             conn.close()
         return {"embedded": n}

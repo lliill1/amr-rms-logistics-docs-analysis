@@ -8,6 +8,7 @@ import secrets
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 
+import bcrypt
 from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 
@@ -82,8 +83,24 @@ def hash_password(password: str) -> str:
     return PASSWORD_HASHER.hash(password)
 
 
+def _is_bcrypt_hash(stored_hash: str | None) -> bool:
+    return isinstance(stored_hash, str) and stored_hash.startswith(("$2a$", "$2b$", "$2y$"))
+
+
 def verify_password(password: str, stored_hash: str | None) -> bool:
     # Не выдаём существование логина быстрым ответом для отсутствующей записи.
+    if _is_bcrypt_hash(stored_hash):
+        try:
+            PASSWORD_HASHER.verify(_DUMMY_HASH, password)
+        except VerificationError:
+            pass
+        password_bytes = password.encode("utf-8")
+        if len(password_bytes) > 72:
+            return False
+        try:
+            return bcrypt.checkpw(password_bytes, stored_hash.encode("ascii"))
+        except ValueError:
+            return False
     try:
         ok = PASSWORD_HASHER.verify(stored_hash or _DUMMY_HASH, password)
         return bool(stored_hash and ok)
@@ -112,7 +129,8 @@ def login(conn, username: str, password: str, ttl_seconds: int, ip: str | None):
     if not valid or not user or not user["is_active"]:
         return None
     # Повторно проверяем активность и неизменность пароля при конкурентном обновлении.
-    new_hash = hash_password(password) if PASSWORD_HASHER.check_needs_rehash(stored) else stored
+    needs_rehash = _is_bcrypt_hash(stored) or PASSWORD_HASHER.check_needs_rehash(stored)
+    new_hash = hash_password(password) if needs_rehash else stored
     updated = one(conn, f"""UPDATE users SET last_login_at = CURRENT_TIMESTAMP, password_hash = ?
         WHERE id = ? AND is_active = TRUE AND password_hash = ? RETURNING {USER_FIELDS}""",
                   (new_hash, user["id"], stored))

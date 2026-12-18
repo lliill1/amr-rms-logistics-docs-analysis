@@ -8,6 +8,7 @@ import sqlite3
 import time
 from types import SimpleNamespace
 
+import bcrypt
 import pytest
 from fastapi import Depends
 from fastapi.testclient import TestClient
@@ -137,6 +138,25 @@ def test_invalid_credentials(setup, username, password):
     assert c.execute("SELECT count(*) FROM sessions").fetchone()[0] == 0
     assert c.execute("SELECT count(*) FROM users WHERE last_login_at IS NOT NULL").fetchone()[0] == 0
     c.close()
+
+
+@pytest.mark.parametrize("version", ["2a", "2b", "2y"])
+def test_legacy_bcrypt_password_is_upgraded_on_login(setup, version):
+    client, connect, _, _ = setup
+    c = connect()
+    bcrypt_hash = bcrypt.hashpw(PASSWORD.encode("utf-8"), bcrypt.gensalt()).decode("ascii")
+    bcrypt_hash = f"${version}${bcrypt_hash[4:]}"
+    c.execute("UPDATE users SET password_hash=? WHERE id=1", (bcrypt_hash,))
+    c.commit()
+    c.close()
+
+    response = sign_in(client)
+    assert response.status_code == 200, response.text
+    c = connect()
+    upgraded_hash = c.execute("SELECT password_hash FROM users WHERE id=1").fetchone()[0]
+    assert upgraded_hash.startswith("$argon2id$")
+    c.close()
+    assert sign_in(client, password="wrong").status_code == 401
 
 
 def test_rotation_logout_and_replay(setup):

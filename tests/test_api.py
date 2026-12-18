@@ -17,6 +17,7 @@ for p in (ROOT, ROOT / "scripts", Path(__file__).resolve().parent):
 
 from api.app import create_app  # noqa: E402
 from core.config import load_settings  # noqa: E402
+from core.llm import LLMError  # noqa: E402
 from fake_llm import FakeLLM  # noqa: E402
 from make_demo_archive import make  # noqa: E402
 
@@ -133,6 +134,35 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(r.status_code, 202)
         self.assertEqual(self.wait(r.json())["state"], "done")
         self.assertFalse(self.client.get("/api/archive/summary").json()["embeddings_pending"])
+
+    def test_embeddings_job_skips_oversized_chunk(self):
+        self.process()
+        conn = self.client.app.state.core.connect()
+        try:
+            doc_id = conn.execute("SELECT id FROM documents LIMIT 1").fetchone()["id"]
+            conn.execute(
+                "INSERT INTO chunks (doc_id, seq, text) VALUES (?, ?, ?)",
+                (doc_id, 999, "OVERSIZE_SENTINEL " + "x" * 10000),
+            )
+            conn.commit()
+        finally:
+            conn.close()
+
+        llm = self.client.app.state.core.llm
+        original_embed = llm.embed
+
+        def embed_with_context_limit(texts, batch=16):
+            if any("OVERSIZE_SENTINEL" in text for text in texts):
+                raise LLMError("context length exceeded", status_code=413)
+            return original_embed(texts, batch)
+
+        llm.embed = embed_with_context_limit
+        response = self.client.post("/api/archive/embeddings")
+        self.assertEqual(response.status_code, 202)
+        job = self.wait(response.json())
+        self.assertEqual(job["state"], "done", job)
+        self.assertEqual(job["result"]["embedded"], 0)
+        self.assertTrue(self.client.get("/api/archive/summary").json()["embeddings_pending"])
 
     # --- вопросы ---
     def test_ask_and_save_open_question(self):
