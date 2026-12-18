@@ -13,7 +13,9 @@ import requests
 
 
 class LLMError(RuntimeError):
-    pass
+    def __init__(self, message: str, status_code: int | None = None):
+        super().__init__(message)
+        self.status_code = status_code
 
 
 class LLM(Protocol):
@@ -24,13 +26,17 @@ class LLM(Protocol):
 
 class OllamaClient:
     def __init__(self, base_url: str = "http://localhost:11434", chat_model: str = "qwen3:8b",
-                 embed_model: str = "bge-m3", temperature: float = 0.1, num_ctx: int = 8192, timeout: int = 600):
+                 embed_model: str = "bge-m3", temperature: float = 0.1, num_ctx: int = 8192, timeout: int = 600,
+                 embed_max_chars: int = 6000):
+        if embed_max_chars < 1:
+            raise ValueError("llm.embed_max_chars должен быть положительным числом")
         self.base_url = base_url.rstrip("/")
         self.chat_model = chat_model
         self.embed_model = embed_model
         self.temperature = temperature
         self.num_ctx = num_ctx
         self.timeout = timeout
+        self.embed_max_chars = embed_max_chars
         # прокси из окружения Windows не должен перехватывать запросы к локальной модели
         self.session = requests.Session()
         self.session.trust_env = False
@@ -44,6 +50,7 @@ class OllamaClient:
             temperature=float(settings.get("llm.temperature", 0.1)),
             num_ctx=int(settings.get("llm.num_ctx", 8192)),
             timeout=int(settings.get("llm.timeout_sec", 600)),
+            embed_max_chars=int(settings.get("llm.embed_max_chars", 6000)),
         )
 
     # --- служебное ---
@@ -69,8 +76,11 @@ class OllamaClient:
         except requests.RequestException as e:
             raise LLMError(f"Ollama недоступна по адресу {self.base_url}: {e}") from e
         if r.status_code != 200:
-            raise LLMError(f"Ollama вернула {r.status_code}: {r.text[:300]}")
-        return r.json()
+            raise LLMError(f"Ollama вернула {r.status_code}: {r.text[:300]}", status_code=r.status_code)
+        try:
+            return r.json()
+        except requests.JSONDecodeError as e:
+            raise LLMError("Ollama вернула некорректный JSON", status_code=r.status_code) from e
 
     # --- генерация ---
     def chat(self, prompt: str, schema: dict | None = None) -> str:
@@ -92,10 +102,14 @@ class OllamaClient:
     # --- эмбеддинги ---
     def embed(self, texts: list[str], batch: int = 16) -> np.ndarray:
         vectors: list[list[float]] = []
-        for i in range(0, len(texts), batch):
-            data = self._post("/api/embed", {"model": self.embed_model, "input": texts[i:i + batch]})
+        bounded_texts = [text[:self.embed_max_chars] for text in texts]
+        for i in range(0, len(bounded_texts), batch):
+            data = self._post("/api/embed", {"model": self.embed_model, "input": bounded_texts[i:i + batch]})
             vectors.extend(data.get("embeddings", []))
-        arr = np.asarray(vectors, dtype=np.float32)
+        try:
+            arr = np.asarray(vectors, dtype=np.float32)
+        except (TypeError, ValueError) as e:
+            raise LLMError("Ollama вернула некорректные векторы") from e
         if arr.size == 0:
             return arr.reshape(0, 0)
         norms = np.linalg.norm(arr, axis=1, keepdims=True)

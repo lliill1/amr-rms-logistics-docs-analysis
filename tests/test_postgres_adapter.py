@@ -91,5 +91,7 @@ def test_missing_postgres_app_schema_reports_incompatible_tables():
     missing = _missing_postgres_app_schema(SchemaConnection())
 
     assert any("documents" in item for item in missing)
+    assert any("documents.doc_date" in item for item in missing)
+    assert any("title" in item for item in missing if item.startswith("documents."))
     assert any("chunks.doc_id" in item for item in missing)
     assert any("таблица отсутствует" in item for item in missing)

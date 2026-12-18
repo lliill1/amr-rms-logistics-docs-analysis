@@ -4,6 +4,45 @@
 
 BEGIN;
 
+CREATE TABLE IF NOT EXISTS documents (
+  id BIGSERIAL PRIMARY KEY,
+  source_path TEXT NOT NULL,
+  rel_path TEXT NOT NULL,
+  sha256 TEXT NOT NULL UNIQUE,
+  ext TEXT NOT NULL,
+  size_bytes BIGINT,
+  status TEXT NOT NULL DEFAULT 'new',
+  error TEXT,
+  pages INTEGER,
+  ocr_pages INTEGER NOT NULL DEFAULT 0,
+  title TEXT,
+  doc_type TEXT,
+  doc_date TEXT,
+  revision TEXT,
+  approval TEXT,
+  side TEXT,
+  subsystems TEXT,
+  relevance INTEGER NOT NULL DEFAULT 0,
+  relevance_score DOUBLE PRECISION NOT NULL DEFAULT 0,
+  family_key TEXT,
+  is_current INTEGER NOT NULL DEFAULT 1,
+  superseded_by BIGINT REFERENCES documents(id),
+  card_source TEXT NOT NULL DEFAULT 'auto',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS chunks (
+  id BIGSERIAL PRIMARY KEY,
+  doc_id BIGINT REFERENCES documents(id) ON DELETE CASCADE,
+  seq INTEGER,
+  page_from INTEGER,
+  page_to INTEGER,
+  section TEXT,
+  text TEXT NOT NULL,
+  embedding BYTEA,
+  tsv tsvector GENERATED ALWAYS AS (to_tsvector('russian', coalesce(text, ''))) STORED
+);
+
 CREATE TABLE IF NOT EXISTS blocks (
   id BIGSERIAL PRIMARY KEY,
   doc_id BIGINT NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
@@ -23,7 +62,9 @@ ALTER TABLE documents ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS error TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS pages INTEGER;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS ocr_pages INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS title TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS doc_type TEXT;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS doc_date TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS revision TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS approval TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS side TEXT;
@@ -38,12 +79,21 @@ ALTER TABLE documents ADD COLUMN IF NOT EXISTS card_source TEXT NOT NULL DEFAULT
 UPDATE documents
 SET sha256 = md5(COALESCE(sha256, '') || ':' || id::text)
 WHERE sha256 IS NULL;
-UPDATE documents
-SET source_path = COALESCE(source_path, source_name, title, sha256)
-WHERE source_path IS NULL;
-UPDATE documents
-SET rel_path = COALESCE(rel_path, source_name, title, sha256)
-WHERE rel_path IS NULL;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'documents'
+      AND column_name = 'source_name'
+  ) THEN
+    EXECUTE 'UPDATE documents SET source_path = COALESCE(source_path, source_name, title, sha256) WHERE source_path IS NULL';
+    EXECUTE 'UPDATE documents SET rel_path = COALESCE(rel_path, source_name, title, sha256) WHERE rel_path IS NULL';
+  ELSE
+    UPDATE documents SET source_path = COALESCE(source_path, title, sha256) WHERE source_path IS NULL;
+    UPDATE documents SET rel_path = COALESCE(rel_path, title, sha256) WHERE rel_path IS NULL;
+  END IF;
+END $$;
 UPDATE documents
 SET ext = COALESCE(NULLIF(ext, ''), 'unknown')
 WHERE ext IS NULL OR ext = '';
@@ -59,6 +109,7 @@ ALTER TABLE chunks ADD COLUMN IF NOT EXISTS seq INTEGER;
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS page_from INTEGER;
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS page_to INTEGER;
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS section TEXT;
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS text TEXT;
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS embedding BYTEA;
 
 DO $$
@@ -87,7 +138,16 @@ BEGIN
       AND table_name = 'chunks'
       AND column_name = 'document_id'
   ) THEN
-    UPDATE chunks SET doc_id = document_id WHERE doc_id IS NULL;
+    UPDATE chunks SET doc_id = document_id WHERE doc_id IS NULL AND document_id IS NOT NULL;
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = 'chunks'
+        AND column_name = 'document_id'
+        AND is_nullable = 'NO'
+    ) THEN
+      ALTER TABLE chunks ALTER COLUMN document_id DROP NOT NULL;
+    END IF;
   END IF;
 END $$;
 
@@ -111,9 +171,20 @@ BEGIN
 END $$;
 
 CREATE INDEX IF NOT EXISTS ix_chunks_doc ON chunks(doc_id, seq);
-UPDATE chunks
-SET tsv = to_tsvector('russian', coalesce(text, ''))
-WHERE tsv IS NULL;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'chunks'
+      AND column_name = 'tsv'
+      AND is_generated = 'NEVER'
+  ) THEN
+    UPDATE chunks
+    SET tsv = to_tsvector('russian', coalesce(text, ''))
+    WHERE tsv IS NULL;
+  END IF;
+END $$;
 CREATE INDEX IF NOT EXISTS ix_chunks_tsv ON chunks USING gin(tsv);
 
 CREATE TABLE IF NOT EXISTS requirements (
@@ -147,9 +218,38 @@ ALTER TABLE requirements ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT '
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS comment TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
 
-UPDATE requirements
-SET text = COALESCE(text, description, title, 'Не указано')
-WHERE text IS NULL;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'requirements'
+      AND column_name = 'description'
+  ) AND EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'requirements'
+      AND column_name = 'title'
+  ) THEN
+    EXECUTE 'UPDATE requirements SET text = COALESCE(text, description, title, ''Не указано'') WHERE text IS NULL';
+  ELSIF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'requirements'
+      AND column_name = 'description'
+  ) THEN
+    EXECUTE 'UPDATE requirements SET text = COALESCE(text, description, ''Не указано'') WHERE text IS NULL';
+  ELSIF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'requirements'
+      AND column_name = 'title'
+  ) THEN
+    EXECUTE 'UPDATE requirements SET text = COALESCE(text, title, ''Не указано'') WHERE text IS NULL';
+  ELSE
+    UPDATE requirements SET text = 'Не указано' WHERE text IS NULL;
+  END IF;
+END $$;
 
 CREATE TABLE IF NOT EXISTS open_questions (
   id BIGSERIAL PRIMARY KEY,
@@ -231,10 +331,29 @@ CREATE TABLE IF NOT EXISTS conflicts (
   updated_at TIMESTAMPTZ DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS extraction_log (
+  chunk_id BIGINT NOT NULL REFERENCES chunks(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  found INTEGER,
+  error TEXT,
+  done_at TIMESTAMPTZ DEFAULT now(),
+  PRIMARY KEY (chunk_id, kind)
+);
+
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS kind TEXT;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS found INTEGER;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS error TEXT;
-UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = current_schema()
+      AND table_name = 'extraction_log'
+      AND column_name = 'fact_kind'
+  ) THEN
+    EXECUTE 'UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL';
+  END IF;
+END $$;
 
 DO $$
 BEGIN
@@ -256,6 +375,71 @@ CREATE TABLE IF NOT EXISTS runs (
   started_at TIMESTAMPTZ DEFAULT now(),
   finished_at TIMESTAMPTZ,
   info TEXT
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id BIGSERIAL PRIMARY KEY,
+  login TEXT NOT NULL UNIQUE,
+  full_name TEXT NOT NULL,
+  email TEXT UNIQUE,
+  password_hash TEXT NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  last_login_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS sessions (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  client_id BIGINT,
+  token_hash TEXT NOT NULL UNIQUE,
+  expires_at TIMESTAMPTZ NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip INET
+);
+
+CREATE TABLE IF NOT EXISTS projects (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  description TEXT,
+  archived_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS roles (
+  id BIGSERIAL PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE,
+  description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS permissions (
+  id BIGSERIAL PRIMARY KEY,
+  code TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS project_members (
+  project_id BIGINT NOT NULL REFERENCES projects(id) ON DELETE CASCADE,
+  user_id BIGINT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  role_id BIGINT NOT NULL REFERENCES roles(id),
+  PRIMARY KEY (project_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS role_permissions (
+  role_id BIGINT NOT NULL REFERENCES roles(id) ON DELETE CASCADE,
+  permission_id BIGINT NOT NULL REFERENCES permissions(id) ON DELETE CASCADE,
+  PRIMARY KEY (role_id, permission_id)
+);
+
+CREATE TABLE IF NOT EXISTS audit_log (
+  id BIGSERIAL PRIMARY KEY,
+  user_id BIGINT NOT NULL REFERENCES users(id),
+  project_id BIGINT REFERENCES projects(id),
+  action TEXT NOT NULL,
+  entity TEXT NOT NULL,
+  entity_id BIGINT,
+  old_value JSONB,
+  new_value JSONB,
+  at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  ip INET
 );
 
 COMMIT;
