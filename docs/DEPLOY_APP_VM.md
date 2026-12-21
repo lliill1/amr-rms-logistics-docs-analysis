@@ -1,10 +1,10 @@
 # DocAnalyzer — развёртывание на VM приложения
 
-Статус: инструкция интегрирована в предоставленный main (e74ef03). До производственной выкладки обязателен прогон на чистой Ubuntu 24.04 и тестовой PostgreSQL; см. ACCEPTANCE.md. Не применять к рабочей БД для экспериментов.
+Статус: пакет выкладки из main дополнен инструкцией пилотного RBAC и локального прогона поверх канонической схемы PostgreSQL. Фактические результаты и оставшиеся проверки — в ACCEPTANCE.md. До производственной выкладки обязателен прогон на чистой Ubuntu 24.04 и тестовой PostgreSQL. Не применять к рабочей БД для экспериментов.
 
 ## 5.1. Требования
 
-Ubuntu 24.04, sudo, Python 3.12, Caddy с поддержкой request_body, внутреннее DNS-имя, доверенный TLS CA. Клиент → WireGuard → HTTPS 443 → Caddy → API 127.0.0.1:8000 → PostgreSQL 192.168.237.240:5432. Роль app_api, готовая схема, права DML и последовательностей выдаются ведущим по БД; DDL не выполняется приложением. Для локальной приёмки использовать отдельный PostgreSQL 16 с необходимыми расширениями (включая pgvector, если требуется схемой).
+Ubuntu 24.04, sudo, Python 3.12, Caddy с поддержкой request_body, внутреннее DNS-имя, доверенный TLS CA. Клиент → WireGuard → HTTPS 443 → Caddy → API 127.0.0.1:8000 → PostgreSQL 192.168.237.240:5432. Роль app_api, готовая схема, права DML и последовательностей выдаются ведущим по БД; DDL не выполняется приложением. Для локальной приёмки использовать отдельную тестовую PostgreSQL с необходимыми расширениями (включая pgvector). Фактический прогон выполнен на PostgreSQL 18.7; вариант compose ниже использует версию из docker-compose.yml и отдельно не проверялся.
 
 ```bash
 sudo apt update
@@ -67,7 +67,7 @@ sudoedit /etc/docanalyzer.env
 DOCANALYZER_DATABASE_URL=postgresql://app_api:PASSWORD@192.168.237.240:5432/DBNAME
 ```
 
-Спецсимволы пароля кодировать для URL; секрет не передавать в аргументах процессов, Git или чатах. Проверить права на файл. Ключи auth.expose_docs, server.heavy_jobs и llm.enabled реализованы в коде. Для пилота отключены загрузка и обработка архивов, эмбеддинги, извлечение и генерация отчётов; выключены Ollama, OCR и векторный поиск. Legacy operator отключён. Cookie должна быть Secure, HttpOnly, SameSite; forwarded headers принимаются только от Caddy. Важно: в предоставленном main рабочие разделы используют get_legacy_user, а не проектные права. Поэтому все пилотные роли могут входить и пользоваться личным кабинетом и историей, но рабочие разделы получают 403. Не включать legacy_operator_login на многопользовательском сервере. Полноценный доступ к рабочим данным требует отдельной реализации проектной изоляции и RBAC; это блокер полной функциональной приёмки, а не ошибка пакета установки.
+Спецсимволы пароля кодировать для URL; секрет не передавать в аргументах процессов, Git или чатах. Проверить права на файл. Ключи auth.expose_docs, server.heavy_jobs и llm.enabled реализованы в коде. Для пилота отключены загрузка и обработка архивов, эмбеддинги, извлечение и генерация отчётов; выключены Ollama, OCR и векторный поиск. Legacy operator отключён. Cookie должна быть Secure, HttpOnly, SameSite; forwarded headers принимаются только от Caddy. Для выделенного пилотного архива ведущий по БД запускает `scripts/seed_pilot_rbac.sql` после канонического prepare, затем задаёт фактический `auth.pilot_project_id` в локальных настройках. При пустом legacy-логине доступ получают только участники этого активного проекта с разрешением `pilot.workspace.full`. Без ID доступ закрыт. Это предусмотренный инструкцией промежуточный вариант для одного общего архива; проектной изоляции документов пока нет. Не использовать для нескольких независимых архивов и не включать legacy-оператора для каждого пользователя. См. PILOT_USERS.md.
 
 ## 5.5. systemd и Caddy
 
@@ -100,7 +100,7 @@ done
 [ "$code" = 200 ]
 ```
 
-Подставить реальное DNS. Health 200, документы без cookie 401, docs/openapi/redoc недоступны, UI 200. Из браузера по HTTPS: экран входа; войти тремя пилотными учётками в отдельных сессиях; проверить доступные проекты и список permissions в /api/auth/me, личный кабинет, историю, logout и блокировку. На текущем main рабочие разделы должны быть закрыты с 403 для всех трёх ролей; полноценную проверку различающихся проектных действий выполнить после реализации RBAC рабочих маршрутов. Проверить Secure/HttpOnly/SameSite в DevTools, отсутствие traceback в журнале. Проверить время восстановления health (~10 секунд). После merge пула переустановить чистый venv и повторить health и вход; не добавлять второй путь подключения к БД. Не публиковать cookie и пароли в отчёте.
+Подставить реальное DNS. Health 200, документы без cookie 401, docs/openapi/redoc недоступны, UI 200. Из браузера по HTTPS: экран входа; войти двумя пилотными учётками с разрешением и одной без членства в отдельных сессиях; проверить доступные проекты и список permissions в /api/auth/me, личный кабинет, историю, logout и блокировку. При настроенном пилотном проекте первые две учётки должны получить 200 на /api/meta, /api/status, /api/documents и POST /api/ask; учётка без членства — 403. Проверить RMS/general по PILOT_USERS.md. Проверить Secure/HttpOnly/SameSite в DevTools, отсутствие traceback в журнале. Проверить время восстановления health (~10 секунд). После merge пула переустановить чистый venv и повторить health и вход; не добавлять второй путь подключения к БД. Не публиковать cookie и пароли в отчёте.
 
 ## 5.7. Обновление версии
 
@@ -117,36 +117,98 @@ sudo install -d -o root -g docapi -m 0750 /opt/docanalyzer
 
 ## 5.8. Пилотные пользователи
 
-Скрипт scripts/pilot_users.py — отдельная обёртка, не перезаписывает существующий create_user.py. Использует существующие core.auth.connect_existing, hash_password, core.db.one; схема сверена с core/auth.py, core/permissions.py и scripts/create_user.py предоставленного main. На тестовой БД запросить реальные ID и коды:
-
-```sql
-SELECT id, name FROM projects WHERE archived_at IS NULL;
-SELECT id, code FROM roles;
-SELECT r.code, p.code FROM roles r JOIN role_permissions rp ON rp.role_id=r.id JOIN permissions p ON p.id=rp.permission_id ORDER BY r.code,p.code;
-```
-
-На VM удобно открыть временную интерактивную оболочку docapi с env через systemd, без вывода секретов (оператор с sudo):
+Порядок seed, настройки `auth.pilot_project_id`, создания двух пользователей, смены пароля, блокировки и диагностики 403 описан в [PILOT_USERS.md](PILOT_USERS.md). На VM подготовку схемы и seed выполняет ведущий по БД под согласованной ролью, не под app_api. Для CLI на VM используйте временную интерактивную оболочку с существующим защищённым env (оператор с sudo):
 
 ```bash
 sudo systemd-run --pty --wait --collect --property=User=docapi --property=Group=docapi --property=WorkingDirectory=/opt/docanalyzer --property=EnvironmentFile=/etc/docanalyzer.env /bin/bash
 ```
 
-Внутри неё (10 и role codes — примеры, заменить фактическими):
-
-```bash
-.venv/bin/python scripts/pilot_users.py create --login pilot_admin --full-name 'Пилотный администратор' --project-id 10 --role admin
-.venv/bin/python scripts/pilot_users.py create --login pilot_analyst --full-name 'Пилотный аналитик' --project-id 10 --role analyst
-.venv/bin/python scripts/pilot_users.py create --login pilot_viewer --full-name 'Пилотный наблюдатель' --project-id 10 --role viewer
-.venv/bin/python scripts/pilot_users.py grant --login pilot_analyst --project-id 10 --role analyst
-.venv/bin/python scripts/pilot_users.py password --login pilot_analyst
-.venv/bin/python scripts/pilot_users.py disable --login pilot_admin
-.venv/bin/python scripts/pilot_users.py disable --login pilot_analyst
-.venv/bin/python scripts/pilot_users.py disable --login pilot_viewer
-exit
-```
-
-Последние три команды отключения выполнять после приёмки. Пароли вводятся интерактивно, выдаются через менеджер паролей. grant заменяет членство пользователя в указанном проекте одной ролью; другие проекты не затрагивает. При смене пароля и отключении удаляются сессии. Роль admin — проектная, не предполагается глобальное администрирование. Для запуска с ПК разработчика использовать согласованную тестовую БД и безопасно переданный env. Если app_api не имеет необходимых прав управления учётками, использовать согласованную ведущим административную роль через отдельный временный env. Не выдавать app_api DDL-права.
+Внутри неё выполняйте команды из PILOT_USERS.md через `.venv/bin/python`. Если app_api не имеет прав управления учётками, используйте согласованную административную роль через отдельный временный env. Не выдавайте app_api DDL-права. После приёмки отключите временные учётки; пароли и cookie не включайте в отчёт.
 
 ## Приёмка и merge
 
-Создать feature/deploy-app-vm от актуального main. Малые коммиты: зависимости, настройки, unit/Caddy, инструкция, пользователи. Провести установку на чистой Ubuntu 24.04/WSL2 с systemd и отдельной PostgreSQL. После merge feature/postgres-pool в main обновить ветку, пересоздать venv, повторить проверки. Запустить python -m pytest -q в dev-окружении (pytest.ini ограничивает сбор тестов каталогом tests; server_auth_test.py — ручной PostgreSQL harness) и review второго разработчика. Заполнить ACCEPTANCE.md по факту. Не утверждать, что тесты пройдены, если они не запускались.
+Ветка пилотного доступа создаётся от ветки канонической схемы PostgreSQL, пока её PR не влит в main; после merge схемы обновить базу PR на main и проверить diff. Запустить `python -m pytest -q` в dev-окружении (pytest.ini ограничивает сбор тестов каталогом tests; server_auth_test.py — ручной PostgreSQL harness), выполнить локальный прогон ниже и review второго разработчика. Заполнить ACCEPTANCE.md по факту. Не утверждать, что тесты пройдены, если они не запускались.
+
+## Локальная репетиция без ESXi/WireGuard (WSL Ubuntu 24.04)
+
+На отдельной тестовой БД, из корня репозитория. При существующем PostgreSQL пропустите Docker; используйте канонический prepare из SCHEMA_POSTGRES.md. Не удаляйте существующие volumes.
+
+```bash
+sudo apt update
+sudo apt install -y python3.12 python3.12-venv postgresql-client curl
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-server.txt
+python -m pip check
+# Только если выбран Docker: отдельный compose-проект, порт 55432 из docker-compose.yml.
+read -rsp 'Local PostgreSQL password: ' POSTGRES_PASSWORD; printf '\n'
+export POSTGRES_PASSWORD
+docker compose -p docanalyzer-pilot up -d db
+docker compose -p docanalyzer-pilot exec db pg_isready -U doc -d docanalyzer
+# Дождитесь accepting connections; при установленном PostgreSQL пропустите блок Docker.
+read -rsp 'Local PostgreSQL URL: ' DOCANALYZER_DATABASE_URL; printf '\n'
+export DOCANALYZER_DATABASE_URL
+psql "$DOCANALYZER_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/prepare_postgres_for_app.sql
+psql "$DOCANALYZER_DATABASE_URL" -v ON_ERROR_STOP=1 -f scripts/seed_pilot_rbac.sql
+```
+Для Docker используйте URL вида `postgresql://doc:<password>@127.0.0.1:55432/docanalyzer` (пароль при необходимости URL-кодировать). Если порт занят, не удаляйте чужие контейнеры или volumes; используйте отдельную БД либо согласованный локальный порт. Если settings.local.yaml уже существует, сохраните его и вручную объедините настройки, не перезаписывая секреты. Иначе `cp deploy/settings.server.yaml config/settings.local.yaml`. Замените paths на `data/pilot`, `data/pilot/out`, `data/pilot/docanalyzer.sqlite` соответственно. Установите `auth.pilot_project_id` по результату seed, оставьте `legacy_operator_login: ""`. Создайте учётки по PILOT_USERS.md.
+
+```bash
+python -c "from api.app import create_app; from core.db import close_all_pools; create_app(); close_all_pools(); print('app ok')"
+python -m uvicorn api.app:create_app --factory --host 127.0.0.1 --port 8000 --workers 1
+```
+В другом терминале:
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/api/health
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/api/documents
+```
+Ожидаются 200 и 401. `deploy/smoke-check.sh` рассчитан на HTTPS; для локального HTTP используйте команды выше и дополнительно проверьте `/` (200), `/api/docs` и `/api/openapi.json` (404). В браузере откройте http://127.0.0.1:8000. Для обработки демо временно включите `server.heavy_jobs: true` только на тестовом стенде, перезапустите сервис и выполните `python scripts/make_demo_archive.py`; обработайте `data/demo_archive` через UI, затем верните серверную политику. Проверки RMS/general и учёток — PILOT_USERS.md. Фактический результат отмечайте в ACCEPTANCE.md; данный локальный сценарий не заменяет проверку Caddy/systemd на VM.
+
+После обработки демо выполните `python scripts/check_pilot_local.py --project-id <ID> --require-hits` (подставьте фактический числовой ID). Скрипт проверяет живой локальный HTTP-сервис и учётки; пароли вводятся интерактивно. После прогона отключите временные учётки при необходимости. Остановка стенда: Ctrl+C в терминале Uvicorn; для отдельного Docker-проекта — `docker compose -p docanalyzer-pilot stop` (volume сохраняется).
+
+
+## Локальная репетиция: macOS + Docker Desktop (Ubuntu 24.04)
+
+Проверено 18.12.2026: macOS ARM64, контейнер linux/amd64, Python 3.12, PostgreSQL 18.7 на хосте. Windows-разработчики могут использовать предыдущий сценарий WSL2; он не проверялся в этом прогоне. Docker-вариант не заменяет production HTTPS/systemd.
+
+1. На хосте подготовьте отдельную тестовую PostgreSQL, выполните prepare и seed по PILOT_USERS.md, создайте учётки и обработайте демо-архив по предыдущему разделу. В фактическом прогоне получено 5 документов и 16 чанков. Остановите нативный Uvicorn и верните `server.heavy_jobs: false`; оставьте `llm.enabled: false`, `search.use_vectors: false`, `ocr.enabled: false`, `auth.mode: required`, пустой legacy-логин, фактический ID проекта и `auth.expose_docs: false`.
+2. Из корня репозитория на Mac запустите контейнер (порт доступен только на loopback хоста):
+
+```bash
+docker run --rm -it --platform linux/amd64 \
+  --name docanalyzer-rehearsal \
+  -p 127.0.0.1:8000:8000 \
+  -v "$PWD:/app" -w /app ubuntu:24.04 bash
+```
+
+3. В контейнере:
+
+```bash
+apt-get update
+apt-get install -y python3 python3-venv curl postgresql-client
+python3 -m venv /opt/docanalyzer-venv
+source /opt/docanalyzer-venv/bin/activate
+python -m pip install -r requirements-server.txt --timeout 60 --retries 10
+python -m pip check
+getent ahostsv4 host.docker.internal
+read -rsp 'Test PostgreSQL URL: ' DOCANALYZER_DATABASE_URL; printf '\n'
+export DOCANALYZER_DATABASE_URL
+psql "$DOCANALYZER_DATABASE_URL" -c 'SELECT current_database();'
+python -m uvicorn api.app:create_app --factory --host 0.0.0.0 --port 8000 --workers 1
+```
+
+URL должен указывать на тестовую БД хоста, например `postgresql://USER@host.docker.internal:5432/DBNAME` (при необходимости добавить URL-кодированный пароль). Не публикуйте реальный URL. Если DNS PyPI временно недоступен, проверьте `getent hosts pypi.org` и `curl -I --connect-timeout 10 https://pypi.org`, затем повторите pip. Если `host.docker.internal` не разрешается, проверьте настройки Docker Engine: в фактическом прогоне помогло удаление принудительных публичных DNS. Это глобальное изменение, согласуйте его и сохраните исходный JSON. Перезапуск удаляет контейнер с `--rm`; при необходимости сохраните только чистое окружение без секретов или создайте его заново. Не открывайте PostgreSQL на всех интерфейсах ради теста: в фактическом прогоне подключение работало при `listen_addresses=localhost`.
+
+4. Во втором терминале Mac запустите проверку внутри того же контейнера:
+
+```bash
+docker exec -it docanalyzer-rehearsal bash
+source /opt/docanalyzer-venv/bin/activate
+curl -i http://127.0.0.1:8000/api/documents
+read -rp 'Pilot project ID: ' PILOT_ID
+python scripts/check_pilot_local.py --project-id "$PILOT_ID" --require-hits
+```
+
+Ожидаются 401 и `HTTP smoke check passed`. Пароли вводятся интерактивно. Через опубликованный порт браузер хоста открывает UI, но API возвращает 403 «Требуется HTTPS (кроме localhost)»: запрос приходит из виртуальной сети Docker. Не отключайте защиту и не меняйте ожидаемый 401. Браузерную проверку выполните при нативном локальном запуске на хосте; полноценный HTTPS-путь проверяется отдельно на VM. `deploy/smoke-check.sh` оставлен для HTTPS, локальный прогон выполняет `scripts/check_pilot_local.py`.
+
+5. Остановите Uvicorn через Ctrl+C и выйдите из контейнера (`exit`); при необходимости с хоста `docker stop docanalyzer-rehearsal`. Контейнер с --rm удаляется, тестовая БД хоста сохраняется. Не удаляйте чужие volumes. Не публикуйте локальные образы, содержащие секреты.

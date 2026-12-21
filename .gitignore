@@ -23,3 +23,10 @@ venv/
 .DS_Store
 Thumbs.db
 ~$*
+
+# Секреты и локальные артефакты
+.env
+.env.*
+!.env.example
+logs/
+*.pid

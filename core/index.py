@@ -1,14 +1,18 @@
 """Фрагменты для поиска и гибридный поиск: полнотекстовый (SQLite FTS5) + векторный (эмбеддинги), слияние RRF."""
 from __future__ import annotations
 
+import logging
 import re
 import sqlite3
 from dataclasses import dataclass
 
 import numpy as np
 
+from .llm import LLMError
 from . import glossary
 from .db import rows
+
+logger = logging.getLogger(__name__)
 
 STOPWORDS = set("""и в во не что он на я с со как а то все она так его но да ты к у же вы за бы по только ее мне было вот от
 меня еще нет о из ему теперь когда даже ну вдруг ли если уже или ни быть был него до вас нибудь опять уж вам ведь там потом
@@ -102,27 +106,57 @@ def index_document(conn: sqlite3.Connection, doc_id: int, max_chars: int, overla
     return len(chunks)
 
 
-def embed_missing(conn: sqlite3.Connection, llm, batch: int = 32, progress=None) -> int:
-    """Считает эмбеддинги для фрагментов, у которых их ещё нет."""
+def embed_missing(conn: sqlite3.Connection, llm, batch: int = 32, progress=None, max_chars: int = 6000) -> int:
+    """Считает векторы по батчам, пропуская только ошибочные или слишком длинные части."""
     todo = rows(conn, """SELECT c.id, c.text, c.section, d.title FROM chunks c JOIN documents d ON d.id = c.doc_id
                          WHERE c.embedding IS NULL ORDER BY c.id""")
-    done = 0
-    for i in range(0, len(todo), batch):
-        part = todo[i:i + batch]
-        texts = [_embed_text(r) for r in part]
-        vecs = llm.embed(texts)
-        conn.executemany("UPDATE chunks SET embedding = ? WHERE id = ?",
-                         [(v.astype(np.float32).tobytes(), r["id"]) for v, r in zip(vecs, part)])
+    if max_chars < 1:
+        raise ValueError("llm.embed_max_chars должен быть положительным числом")
+    done = processed = skipped = 0
+
+    def embed_part(part: list[dict]) -> None:
+        nonlocal done, processed, skipped
+        texts = [_embed_text(row, max_chars) for row in part]
+        try:
+            vectors = llm.embed(texts)
+            if len(vectors) != len(part):
+                raise LLMError("Модель вернула неверное количество векторов")
+        except LLMError as exc:
+            if exc.status_code == 413 and len(part) > 1:
+                middle = len(part) // 2
+                embed_part(part[:middle])
+                embed_part(part[middle:])
+                return
+            skipped += len(part)
+            processed += len(part)
+            logger.warning(
+                "Эмбеддинги пропущены для %d фрагм. (ошибка Ollama, HTTP %s)",
+                len(part), exc.status_code or "без статуса",
+            )
+            if progress:
+                progress(processed, len(todo))
+            return
+
+        conn.executemany(
+            "UPDATE chunks SET embedding = ? WHERE id = ?",
+            [(vector.astype(np.float32).tobytes(), row["id"]) for vector, row in zip(vectors, part)],
+        )
         conn.commit()
         done += len(part)
+        processed += len(part)
         if progress:
-            progress(done, len(todo))
+            progress(processed, len(todo))
+
+    for i in range(0, len(todo), batch):
+        embed_part(todo[i:i + batch])
+    if skipped:
+        logger.warning("Эмбеддинги: готово %d из %d, пропущено %d", done, len(todo), skipped)
     return done
 
 
-def _embed_text(r: dict) -> str:
+def _embed_text(r: dict, max_chars: int = 6000) -> str:
     head = " / ".join(x for x in (r.get("title"), r.get("section")) if x)
-    return (head + "\n" + r["text"])[:6000]
+    return (head + "\n" + r["text"])[:max_chars]
 
 
 # ---------- поиск ----------

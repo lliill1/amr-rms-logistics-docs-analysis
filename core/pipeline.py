@@ -172,9 +172,11 @@ def build_index(conn: sqlite3.Connection, settings: Settings, progress: Progress
     return total
 
 
-def build_embeddings(conn: sqlite3.Connection, llm, progress: Progress = _noop) -> int:
+def build_embeddings(conn: sqlite3.Connection, llm, progress: Progress = _noop, embed_max_chars: int = 6000) -> int:
     """Этап 4б: векторы для смыслового поиска (нужна Ollama с моделью эмбеддингов)."""
-    return index.embed_missing(conn, llm, progress=lambda done, total: progress("Эмбеддинги", done, total))
+    return index.embed_missing(
+        conn, llm, progress=lambda done, total: progress("Эмбеддинги", done, total), max_chars=embed_max_chars
+    )
 
 
 def run_all(conn: sqlite3.Connection, settings: Settings, source: Path, llm=None, progress: Progress = _noop) -> RunStats:
@@ -183,7 +185,9 @@ def run_all(conn: sqlite3.Connection, settings: Settings, source: Path, llm=None
     stats.chunks = build_index(conn, settings, progress)
     if llm is not None and settings.get("search.use_vectors", True):
         try:
-            stats.embedded = build_embeddings(conn, llm, progress)
+            stats.embedded = build_embeddings(
+                conn, llm, progress, int(settings.get("llm.embed_max_chars", 6000))
+            )
         except Exception as e:  # noqa: BLE001
             stats.messages.append(f"Эмбеддинги не посчитаны ({e}). Поиск будет работать только по словам.")
     conn.execute("INSERT INTO runs(stage, finished_at, info) VALUES ('run_all', datetime('now'), ?)",

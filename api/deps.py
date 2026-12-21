@@ -3,6 +3,7 @@ from __future__ import annotations
 from fastapi import Depends, HTTPException, Request
 
 from core import auth, permissions
+from core.db import one
 
 from .state import AppState
 
@@ -45,20 +46,25 @@ def get_current_user(request: Request, conn=Depends(get_auth_conn)) -> dict:
 
 
 def get_legacy_user(request: Request) -> dict | None:
-    """Временный шлюз для старого API без изоляции проектов. Не является RBAC."""
+    """Доступ к общему архиву: legacy-оператор или участник явно выбранного пилотного проекта."""
     cfg = request.app.state.auth_config
     if cfg.mode == "legacy_local":
         return None
     conn = request.app.state.auth_connect()
     try:
         user = auth.current_user(conn, request.cookies.get(auth.COOKIE))
+        if user is None:
+            raise HTTPException(401, "Требуется авторизация")
+        if cfg.legacy_operator_login and user["login"] == cfg.legacy_operator_login:
+            return user
+        project_id = request.app.state.core.settings.get("auth.pilot_project_id")
+        if type(project_id) is int and project_id > 0:
+            project = one(conn, "SELECT id FROM projects WHERE id = ? AND archived_at IS NULL", (project_id,))
+            if project and permissions.has_permission(conn, user["id"], project_id, "pilot.workspace.full"):
+                return user
+        raise HTTPException(403, "Нет доступа к рабочему разделу пилотного проекта")
     finally:
         conn.close()
-    if user is None:
-        raise HTTPException(401, "Требуется авторизация")
-    if not cfg.legacy_operator_login or user["login"] != cfg.legacy_operator_login:
-        raise HTTPException(403, "Операция недоступна до внедрения проектных прав доступа")
-    return user
 
 
 def get_project_member(project_id: int, user=Depends(get_current_user), conn=Depends(get_auth_conn)):

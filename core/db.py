@@ -466,7 +466,7 @@ def connect(db_file: Path | str):
 
 def _missing_postgres_app_schema(conn) -> list[str]:
     required = {
-        "documents": {"id", "source_path", "rel_path", "sha256", "ext", "ocr_pages"},
+        "documents": {"id", "source_path", "rel_path", "sha256", "ext", "ocr_pages", "title", "doc_date"},
         "blocks": {"id", "doc_id", "seq", "kind", "text"},
         "chunks": {"id", "doc_id", "seq", "text", "embedding", "tsv"},
         "requirements": {"id", "text", "status"},
