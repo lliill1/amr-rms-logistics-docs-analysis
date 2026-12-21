@@ -3,6 +3,8 @@ auth:
   mode: required
   session_ttl_seconds: 86400
   legacy_operator_login: ""
+  # Explicitly configure the dedicated shared pilot project after seed; null fails closed.
+  pilot_project_id: null
   expose_docs: false
 server:
   heavy_jobs: false
