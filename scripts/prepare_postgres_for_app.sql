@@ -23,7 +23,9 @@ ALTER TABLE documents ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'new
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS error TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS pages INTEGER;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS ocr_pages INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS title TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS doc_type TEXT;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS doc_date TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS revision TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS approval TEXT;
 ALTER TABLE documents ADD COLUMN IF NOT EXISTS side TEXT;
@@ -88,6 +90,16 @@ BEGIN
       AND column_name = 'document_id'
   ) THEN
     UPDATE chunks SET doc_id = document_id WHERE doc_id IS NULL;
+    IF EXISTS (
+      SELECT 1
+      FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = 'chunks'
+        AND column_name = 'document_id'
+        AND is_nullable = 'NO'
+    ) THEN
+      ALTER TABLE chunks ALTER COLUMN document_id DROP NOT NULL;
+    END IF;
   END IF;
 END $$;
 
@@ -136,6 +148,7 @@ CREATE TABLE IF NOT EXISTS requirements (
 
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS doc_id BIGINT REFERENCES documents(id) ON DELETE CASCADE;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS chunk_id BIGINT REFERENCES chunks(id) ON DELETE SET NULL;
+ALTER TABLE requirements ADD COLUMN IF NOT EXISTS code TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS page INTEGER;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS text TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS target TEXT;
@@ -146,6 +159,11 @@ ALTER TABLE requirements ADD COLUMN IF NOT EXISTS quote_score DOUBLE PRECISION;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS status TEXT NOT NULL DEFAULT 'auto';
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS comment TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ;
+
+UPDATE requirements
+SET code = 'TR-' || lpad(id::text, 3, '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS requirements_code_key ON requirements(code);
 
 UPDATE requirements
 SET text = COALESCE(text, description, title, 'Не указано')
@@ -183,6 +201,12 @@ CREATE TABLE IF NOT EXISTS processes (
   updated_at TIMESTAMPTZ
 );
 
+ALTER TABLE processes ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE processes
+SET code = 'PR-' || lpad(id::text, 3, '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS processes_code_key ON processes(code);
+
 CREATE TABLE IF NOT EXISTS interfaces (
   id BIGSERIAL PRIMARY KEY,
   code TEXT UNIQUE,
@@ -202,6 +226,12 @@ CREATE TABLE IF NOT EXISTS interfaces (
   updated_at TIMESTAMPTZ
 );
 
+ALTER TABLE interfaces ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE interfaces
+SET code = 'IF-' || lpad(id::text, 3, '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS interfaces_code_key ON interfaces(code);
+
 CREATE TABLE IF NOT EXISTS responsibilities (
   id BIGSERIAL PRIMARY KEY,
   code TEXT UNIQUE,
@@ -217,6 +247,12 @@ CREATE TABLE IF NOT EXISTS responsibilities (
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ
 );
+
+ALTER TABLE responsibilities ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE responsibilities
+SET code = 'RS-' || lpad(id::text, 3, '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS responsibilities_code_key ON responsibilities(code);
 
 CREATE TABLE IF NOT EXISTS conflicts (
   id BIGSERIAL PRIMARY KEY,
@@ -234,7 +270,6 @@ CREATE TABLE IF NOT EXISTS conflicts (
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS kind TEXT;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS found INTEGER;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS error TEXT;
-UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL;
 
 DO $$
 BEGIN
@@ -243,11 +278,23 @@ BEGIN
     FROM information_schema.columns
     WHERE table_schema = current_schema()
       AND table_name = 'extraction_log'
-      AND column_name = 'kind'
+      AND column_name = 'fact_kind'
   ) THEN
-    ALTER TABLE extraction_log DROP CONSTRAINT IF EXISTS extraction_log_pkey;
-    ALTER TABLE extraction_log ADD PRIMARY KEY (chunk_id, kind);
+    UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL;
+    IF EXISTS (
+      SELECT 1
+      FROM information_schema.columns
+      WHERE table_schema = current_schema()
+        AND table_name = 'extraction_log'
+        AND column_name = 'fact_kind'
+        AND is_nullable = 'NO'
+    ) THEN
+      ALTER TABLE extraction_log ALTER COLUMN fact_kind DROP NOT NULL;
+    END IF;
   END IF;
+
+  ALTER TABLE extraction_log DROP CONSTRAINT IF EXISTS extraction_log_pkey;
+  ALTER TABLE extraction_log ADD PRIMARY KEY (chunk_id, kind);
 END $$;
 
 CREATE TABLE IF NOT EXISTS runs (
