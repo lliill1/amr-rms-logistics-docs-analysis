@@ -80,8 +80,10 @@ def test_missing_postgres_app_schema_reports_incompatible_tables():
     class SchemaResult:
         def fetchall(self):
             return [
-                {"table_name": "documents", "column_name": "id"},
-                {"table_name": "chunks", "column_name": "document_id"},
+                {"table_name": "documents", "column_name": "id", "is_nullable": "NO"},
+                {"table_name": "chunks", "column_name": "document_id", "is_nullable": "NO"},
+                {"table_name": "extraction_log", "column_name": "fact_kind", "is_nullable": "NO"},
+                {"table_name": "requirements", "column_name": "id", "is_nullable": "NO"},
             ]
 
     class SchemaConnection:
@@ -91,7 +93,11 @@ def test_missing_postgres_app_schema_reports_incompatible_tables():
     missing = _missing_postgres_app_schema(SchemaConnection())
 
     assert any("documents" in item for item in missing)
-    assert any("documents.doc_date" in item for item in missing)
+    assert any(item.startswith("documents.") and "doc_date" in item for item in missing)
     assert any("title" in item for item in missing if item.startswith("documents."))
+    assert any("card_source" in item for item in missing if item.startswith("documents."))
     assert any("chunks.doc_id" in item for item in missing)
+    assert any("chunks.document_id" in item and "NULL" in item for item in missing)
+    assert any("extraction_log.fact_kind" in item and "NULL" in item for item in missing)
+    assert any(item.startswith("requirements.") and "code" in item for item in missing)
     assert any("таблица отсутствует" in item for item in missing)

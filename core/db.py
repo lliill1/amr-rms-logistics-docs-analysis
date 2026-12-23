@@ -466,26 +466,33 @@ def connect(db_file: Path | str):
 
 def _missing_postgres_app_schema(conn) -> list[str]:
     required = {
-        "documents": {"id", "source_path", "rel_path", "sha256", "ext", "ocr_pages", "title", "doc_date"},
+        "documents": {
+            "id", "source_path", "rel_path", "sha256", "ext", "ocr_pages",
+            "title", "doc_type", "doc_date", "revision", "approval", "side",
+            "subsystems", "relevance", "relevance_score", "family_key",
+            "is_current", "superseded_by", "card_source",
+        },
         "blocks": {"id", "doc_id", "seq", "kind", "text"},
         "chunks": {"id", "doc_id", "seq", "text", "embedding", "tsv"},
-        "requirements": {"id", "text", "status"},
+        "requirements": {"id", "code", "text", "status"},
         "open_questions": {"id", "text", "status"},
-        "processes": {"id", "name", "status"},
-        "interfaces": {"id", "source_system", "target_system", "message", "status"},
-        "responsibilities": {"id", "function", "system", "status"},
+        "processes": {"id", "code", "name", "status"},
+        "interfaces": {"id", "code", "source_system", "target_system", "message", "status"},
+        "responsibilities": {"id", "code", "function", "system", "status"},
         "conflicts": {"id", "key", "kind", "title", "status"},
         "extraction_log": {"chunk_id", "kind", "found", "done_at"},
         "runs": {"id", "stage"},
     }
     available = conn.execute(
-        """SELECT table_name, column_name
+        """SELECT table_name, column_name, is_nullable
            FROM information_schema.columns
            WHERE table_schema = current_schema()"""
     ).fetchall()
     columns = {}
+    nullability = {}
     for row in available:
         columns.setdefault(row["table_name"], set()).add(row["column_name"])
+        nullability[(row["table_name"], row["column_name"])] = row["is_nullable"]
 
     missing = []
     for table, required_columns in required.items():
@@ -495,6 +502,10 @@ def _missing_postgres_app_schema(conn) -> list[str]:
         absent = sorted(required_columns - columns[table])
         if absent:
             missing.append(f"{table}.{', '.join(absent)}")
+    if nullability.get(("chunks", "document_id")) == "NO":
+        missing.append("chunks.document_id (должен допускать NULL)")
+    if nullability.get(("extraction_log", "fact_kind")) == "NO":
+        missing.append("extraction_log.fact_kind (должен допускать NULL)")
     return missing
 
 
