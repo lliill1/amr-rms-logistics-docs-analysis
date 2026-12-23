@@ -1,22 +1,43 @@
 # DocAnalyzer — развёртывание на VM приложения
 
-Статус: пакет выкладки из main дополнен инструкцией пилотного RBAC и локального прогона поверх канонической схемы PostgreSQL. Фактические результаты и оставшиеся проверки — в ACCEPTANCE.md. До производственной выкладки обязателен прогон на чистой Ubuntu 24.04 и тестовой PostgreSQL. Не применять к рабочей БД для экспериментов.
+Актуализация: 23.12.2026. Фактическая выкладка объединённого `main` на app-VM выполнена; результаты и ограничения — в [ACCEPTANCE.md](ACCEPTANCE.md). Ниже приведён воспроизводимый порядок с учётом уже существующей установки. Команды для новой установки и дополнительные меры безопасности обозначены отдельно. Не выполнять повторно миграции, создание учёток или замену работающей конфигурации без необходимости.
 
-## 5.1. Требования
+## 5.1. Требования и фактическая инфраструктура
 
-Ubuntu 24.04, sudo, Python 3.12, Caddy с поддержкой request_body, внутреннее DNS-имя, доверенный TLS CA. Клиент → WireGuard → HTTPS 443 → Caddy → API 127.0.0.1:8000 → PostgreSQL 192.168.237.240:5432. Роль app_api, готовая схема, права DML и последовательностей выдаются ведущим по БД; DDL не выполняется приложением. Для локальной приёмки использовать отдельную тестовую PostgreSQL с необходимыми расширениями (включая pgvector). Фактический прогон выполнен на PostgreSQL 18.7; вариант compose ниже использует версию из docker-compose.yml и отдельно не проверялся.
+| Параметр | Фактическое значение |
+|---|---|
+| App-VM | `docanalyzer-app`, 192.168.237.241, Ubuntu 26.04.1 LTS, x86_64 |
+| DB-VM | `docanalyzer-db`, 192.168.237.240, PostgreSQL 16.16, порт 5432 |
+| База | `docanalyzertest`, выделенный общий пилотный архив |
+| Python приложения | 3.14.4, `/opt/docanalyzer/.venv` |
+| HTTPS | `https://docanalyzer.local`, Caddy, внутренний CA |
+| Backend | Uvicorn, 127.0.0.1:8000, один worker, systemd |
+| Сервис Linux / PostgreSQL | `docapi` / `dmstr` |
+| Пилотный проект | `DocAnalyzer pilot`, фактический ID 1 (при новой установке получить ID из seed) |
+
+Клиент → WireGuard → HTTPS 443 → Caddy → API 127.0.0.1:8000 → PostgreSQL 192.168.237.240:5432 (TLS). Прямой доступ клиентов к 5432 не требуется. Ubuntu 24.04/Python 3.12 использовались в предыдущей локальной репетиции; это не фактические версии текущей VM. `app_api` отсутствовал на DB-VM; использована существующая роль `dmstr` с подтверждёнными DML-правами на 22 таблицы и USAGE на 19 последовательностей. Отдельная ограниченная сервисная роль может быть согласована позднее; DDL не выполняется приложением.
+
+На чистой VM установить согласованные с инфраструктурой Python, venv, Caddy с поддержкой `request_body`, curl, postgresql-client, netcat и rsync. На фактической VM Python, venv и Caddy уже были установлены; их не переустанавливали. Проверить `python3 --version`, `caddy version` и `nc -vz -w 5 192.168.237.240 5432`.
+
+## 5.2. SSH и каталоги
+
+Подключить WireGuard. На Mac (для Windows использовать OpenSSH/WSL с собственным выданным ключом):
 
 ```bash
-sudo apt update
-sudo apt install -y python3.12 python3.12-venv caddy curl postgresql-client netcat-openbsd
-python3.12 --version
-caddy version
-nc -vz -w 5 192.168.237.240 5432
+chmod 700 ~/.ssh
+chmod 600 ~/.ssh/dvlp2_ed25519
+ssh -i ~/.ssh/dvlp2_ed25519 dvlp2@192.168.237.241
 ```
 
-Согласовать с инфраструктурой разрешённые сети, DNS и CA; публичный домен не нужен. Если установленная версия Caddy не поддерживает request_body, согласовать обновление до поддерживаемой версии, не игнорировать ошибку validate.
+DB-VM открывается в отдельном терминале клиента только авторизованным оператором:
 
-## 5.2. Пользователи и каталоги
+```bash
+ssh -i ~/.ssh/dbmstr2_ed25519 dbmstr2@192.168.237.240
+```
+
+Имена учёток приведены для фактического оператора; другие сотрудники используют собственные ключи. Приватные ключи не копировать между VM. Проверять отпечаток SSH при первом подключении по доверенному каналу.
+
+На app-VM (при наличии каталогов не пересоздавать):
 
 ```bash
 getent group docapi >/dev/null || sudo groupadd --system docapi
@@ -25,109 +46,315 @@ sudo install -d -o root -g docapi -m 0750 /opt/docanalyzer
 sudo install -d -o docapi -g docapi -m 0750 /var/lib/docanalyzer /var/lib/docanalyzer/out
 ```
 
-Код принадлежит root, доступен для чтения docapi; данные доступны для записи docapi. Деплой выполняется оператором с sudo.
+## 5.3. Перенос кода и обновление существующей установки
 
-## 5.3. Код и venv
-
-На ПК разработчика после интеграции файлов пакета, review и тестов:
+На клиенте в корне репозитория после review и интеграции:
 
 ```bash
-git status --short
-git archive --format=tar.gz -o docanalyzer-release.tar.gz HEAD
+git switch main
+git pull --ff-only origin main
+git status
+git log -1 --oneline
+git archive --format=tar.gz -o /tmp/docanalyzer-release.tar.gz HEAD
+git rev-parse HEAD > /tmp/docanalyzer-release-version.txt
+tar -tzf /tmp/docanalyzer-release.tar.gz | grep -E '^(\.env$|config/settings\.local\.yaml$|logs/)'
 ```
 
-Передать архив на VM по согласованному защищённому каналу. На VM из каталога с архивом:
+Последняя команда не должна вывести файлов. Не включать секреты и журналы в Git; удаление файла из дерева не очищает историю. Передать архив и хеш (Mac/WSL):
 
 ```bash
-sudo tar -xzf docanalyzer-release.tar.gz -C /opt/docanalyzer
+scp -i ~/.ssh/dvlp2_ed25519 /tmp/docanalyzer-release.tar.gz \
+  /tmp/docanalyzer-release-version.txt dvlp2@192.168.237.241:/home/dvlp2/
+```
+
+На app-VM проверить существующие каталоги, сервис, порты и свободное место. При обновлении работающего сервиса согласовать окно обслуживания и остановить его; 23.12 сервис ещё не был установлен.
+
+```bash
+sudo ls -la /opt/docanalyzer
+df -h /opt
+sudo du -sh /opt/docanalyzer
+BACKUP="/opt/docanalyzer-backup-$(date +%Y%m%d-%H%M%S).tar.gz"
+sudo install -m 600 /dev/null "$BACKUP"
+sudo tar -czf "$BACKUP" -C /opt docanalyzer
+sudo tar -tzf "$BACKUP" >/dev/null && echo 'Backup OK'
+RELEASE_DIR=$(mktemp -d "$HOME/docanalyzer-release.XXXXXX")
+tar -xzf ~/docanalyzer-release.tar.gz -C "$RELEASE_DIR"
+```
+
+Для существующей установки применён rsync с сохранением venv, локальных настроек и данных. Сначала пробный запуск, затем реальный только после проверки списка удалений. Дополнительная мера в инструкции: явно сохранять режимы доступа и метку версии.
+
+```bash
+sudo rsync -avni --delete --chown=root:docapi \
+  --exclude='/.venv/' --exclude='/config/settings.local.yaml' \
+  --exclude='/.env' --exclude='/data/' --exclude='/logs/' \
+  --exclude='/RELEASE_VERSION' "${RELEASE_DIR:?}/" /opt/docanalyzer/
+```
+
+Фактически 23.12 использован следующий вариант; после него потребовалось восстановить права корневого каталога:
+
+```bash
+sudo rsync -avi --delete --chown=root:docapi \
+  --exclude='/.venv/' --exclude='/config/settings.local.yaml' \
+  --exclude='/.env' --exclude='/data/' --exclude='/logs/' \
+  --exclude='/RELEASE_VERSION' "${RELEASE_DIR:?}/" /opt/docanalyzer/
+sudo chown root:docapi /opt/docanalyzer
+sudo chmod 750 /opt/docanalyzer
+sudo install -m 644 ~/docanalyzer-release-version.txt /opt/docanalyzer/RELEASE_VERSION
+```
+
+Проверить `namei -l /opt/docanalyzer/.venv/bin/python`, доступность кода и конфигурации от имени docapi. Не удалять данные, неизвестные локальные файлы и резервные копии. Удаление `__pycache__`, `.pyc` и временного swap-файла редактора наблюдалось при фактической синхронизации. При новой установке создать `.venv` командой `sudo python3 -m venv /opt/docanalyzer/.venv` и установить зависимости. При обновлении использовано существующее окружение:
+
+```bash
+sudo /opt/docanalyzer/.venv/bin/python -m pip install -r /opt/docanalyzer/requirements-server.txt
+sudo /opt/docanalyzer/.venv/bin/python -m pip check
+sudo -u docapi /opt/docanalyzer/.venv/bin/python -c "import fastapi, uvicorn, psycopg, psycopg_pool, bcrypt; print('Imports OK')"
+```
+
+Зафиксированные версии: FastAPI 0.168.4, Uvicorn 0.58.0, psycopg 3.3.10, psycopg-pool 3.3.4, bcrypt 5.1.0. Чистая установка на Ubuntu 26.04 отдельно не воспроизводилась.
+
+## 5.4. PostgreSQL: доступ, резервная копия и RBAC
+
+Действия на DB-VM выполняет уполномоченный администратор. Существующий архив должен быть согласован для общего пилотного доступа. Первоначально `dmstr` работал через SSH-туннель, но прямое соединение с app-VM отклонялось `pg_hba.conf`. На DB-VM:
+
+```bash
+sudo -u postgres psql -P pager=off -c 'SHOW hba_file;'
+sudo -u postgres psql -P pager=off -c 'SHOW ssl;'
+sudo cp -a /etc/postgresql/16/main/pg_hba.conf /etc/postgresql/16/main/pg_hba.conf.backup-$(date +%Y%m%d-%H%M%S)
+sudo nano /etc/postgresql/16/main/pg_hba.conf
+```
+
+Фактически добавлено узкое правило (не дублировать при повторной установке):
+
+```conf
+hostssl docanalyzertest dmstr 192.168.237.241/32 scram-sha-256
+```
+
+Проверить отсутствие ошибок и включённый SSL, затем перечитать конфигурацию:
+
+```bash
+sudo -u postgres psql -P pager=off -c 'SELECT line_number,error FROM pg_hba_file_rules WHERE error IS NOT NULL;'
+sudo -u postgres psql -P pager=off -c 'SELECT pg_reload_conf();'
+```
+
+На app-VM проверить (пароль вводится интерактивно):
+
+```bash
+psql 'host=192.168.237.240 port=5432 dbname=docanalyzertest user=dmstr sslmode=require' -W
+```
+
+`sslmode=require` требует шифрования, но сам по себе не гарантирует проверку имени и идентичности DB-сервера; переход на `verify-full` требует согласованного CA и имени. Не ослаблять правила до `trust` или широких подсетей. Существующая учётка имела требуемые права, новые GRANT не потребовались.
+
+На DB-VM перед подготовкой схемы сделать резервную копию (фактический архив: `/var/backups/docanalyzertest_before_pilot_20261223-151620.dump`):
+
+```bash
+BACKUP="/var/backups/docanalyzertest_before_pilot_$(date +%Y%m%d-%H%M%S).dump"
+sudo install -o postgres -g postgres -m 600 /dev/null "$BACKUP"
+sudo -u postgres pg_dump -Fc -d docanalyzertest -f "$BACKUP"
+sudo -u postgres pg_restore -l "$BACKUP" >/dev/null && echo 'Database backup OK'
+```
+
+Передать из актуального main с Mac/WSL:
+
+```bash
+scp -i ~/.ssh/dbmstr2_ed25519 scripts/prepare_postgres_for_app.sql \
+  scripts/seed_pilot_rbac.sql dbmstr2@192.168.237.240:/home/dbmstr2/
+```
+
+На DB-VM проверить на отдельной копии, особенно при расхождении версий схемы:
+
+```bash
+TEST_DB="docanalyzer_pilot_check_$(date +%Y%m%d%H%M%S)"
+sudo -u postgres createdb "$TEST_DB"
+sudo -u postgres pg_restore --exit-on-error -d "$TEST_DB" "$BACKUP"
+sudo -u postgres psql -d "${TEST_DB:?}" -v ON_ERROR_STOP=1 -P pager=off < ~/prepare_postgres_for_app.sql
+sudo -u postgres psql -d "${TEST_DB:?}" -v ON_ERROR_STOP=1 -P pager=off < ~/seed_pilot_rbac.sql
+sudo -u postgres psql -d "${TEST_DB:?}" -v ON_ERROR_STOP=1 -P pager=off < ~/seed_pilot_rbac.sql
+```
+
+Проверить сохранность данных, одинаковый ID при повторном seed и отсутствие ошибок. На фактической копии дважды успешно прошёл prepare и один запуск seed подтверждён журналом; повтор seed следует фиксировать отдельно. Только после проверки и согласования выполнять на основной выделенной БД:
+
+```bash
+sudo -u postgres psql -d docanalyzertest -v ON_ERROR_STOP=1 -P pager=off < ~/prepare_postgres_for_app.sql
+sudo -u postgres psql -d docanalyzertest -v ON_ERROR_STOP=1 -P pager=off < ~/seed_pilot_rbac.sql
+sudo -u postgres psql -d docanalyzertest -P pager=off -c "SELECT id,name FROM projects WHERE archived_at IS NULL; SELECT r.code,p.code FROM role_permissions rp JOIN roles r ON r.id=rp.role_id JOIN permissions p ON p.id=rp.permission_id WHERE r.code IN ('pilot_admin','pilot_analyst');"
+```
+
+Сохранить фактический ID. Не запускать одновременно альтернативные prepare-скрипты. Не удалять временную БД и резервные копии без согласованного срока хранения. Пилотные роли имеют одинаковый полный доступ к общему архиву; изоляции по проектам нет.
+
+## 5.5. Конфигурация и секрет на app-VM
+
+Если локального YAML ещё нет, создать из шаблона:
+
+```bash
 cd /opt/docanalyzer
-sudo chown -R root:docapi /opt/docanalyzer
-sudo chmod -R g+rX,o-rwx /opt/docanalyzer
-sudo python3.12 -m venv .venv
-sudo .venv/bin/python -m pip install -r requirements-server.txt
-sudo .venv/bin/python -m pip check
-sudo -u docapi .venv/bin/python -c 'from api.app import create_app'
-```
-
-Список requirements-server.txt включает все runtime-зависимости из предоставленного requirements.txt, включая парсеры, OCR-библиотеки и отчёты; исключены Streamlit и тестовые зависимости. В отдельном чистом venv проверить pip install, pip check, импорт, затем сборку create_app() с тестовой БД.
-
-## 5.4. Конфиг и секрет
-
-```bash
 sudo install -o root -g docapi -m 0640 deploy/settings.server.yaml config/settings.local.yaml
-sudo touch /etc/docanalyzer.env
-sudo chown root:root /etc/docanalyzer.env
-sudo chmod 0600 /etc/docanalyzer.env
-sudoedit /etc/docanalyzer.env
 ```
 
-Единственная обязательная строка файла (заменить все плейсхолдеры):
+Если есть — сначала сохранить копию и сверить с шаблоном, затем `sudo nano /opt/docanalyzer/config/settings.local.yaml`. Фактические настройки:
 
-```ini
-DOCANALYZER_DATABASE_URL=postgresql://app_api:PASSWORD@192.168.237.240:5432/DBNAME
+```yaml
+auth:
+  mode: required
+  session_ttl_seconds: 86400
+  legacy_operator_login: ""
+  pilot_project_id: 1
+  expose_docs: false
+server:
+  heavy_jobs: false
+llm:
+  enabled: false
+search:
+  use_vectors: false
+ocr:
+  enabled: false
+paths:
+  data_dir: /var/lib/docanalyzer
+  output_dir: /var/lib/docanalyzer/out
+  db_file: /var/lib/docanalyzer/docanalyzer.sqlite
+database:
+  url: ""
 ```
 
-Спецсимволы пароля кодировать для URL; секрет не передавать в аргументах процессов, Git или чатах. Проверить права на файл. Ключи auth.expose_docs, server.heavy_jobs и llm.enabled реализованы в коде. Для пилота отключены загрузка и обработка архивов, эмбеддинги, извлечение и генерация отчётов; выключены Ollama, OCR и векторный поиск. Legacy operator отключён. Cookie должна быть Secure, HttpOnly, SameSite; forwarded headers принимаются только от Caddy. Для выделенного пилотного архива ведущий по БД запускает `scripts/seed_pilot_rbac.sql` после канонического prepare, затем задаёт фактический `auth.pilot_project_id` в локальных настройках. При пустом legacy-логине доступ получают только участники этого активного проекта с разрешением `pilot.workspace.full`. Без ID доступ закрыт. Это предусмотренный инструкцией промежуточный вариант для одного общего архива; проектной изоляции документов пока нет. Не использовать для нескольких независимых архивов и не включать legacy-оператора для каждого пользователя. См. PILOT_USERS.md.
-
-## 5.5. systemd и Caddy
+ID 1 относится только к текущей БД. URL передаётся через защищённый env; SQLite путь не является подтверждением использования SQLite. Создание env с интерактивным вводом, URL-кодированием и отказом от перезаписи существующего файла:
 
 ```bash
-sudo install -m 0644 deploy/docanalyzer-api.service /etc/systemd/system/docanalyzer-api.service
+sudo python3 - <<'PY'
+import os
+from getpass import getpass
+from urllib.parse import quote
+password = getpass('PostgreSQL password (dmstr): ')
+if not password:
+    raise SystemExit('Empty password')
+url = 'postgresql://dmstr:' + quote(password, safe='') + '@192.168.237.240:5432/docanalyzertest?sslmode=require'
+fd = os.open('/etc/docanalyzer.env', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, 'w') as f:
+    f.write('DOCANALYZER_DATABASE_URL=' + url + '\n')
+print('Environment file created')
+PY
+sudo ls -l /etc/docanalyzer.env
+```
+
+Ожидается root:root, 0600. Не выводить содержимое, не передавать пароль в командной строке/Git/чате. Если секрет ранее попадал в историю Git, согласовать замену; статус замены не подтверждён.
+
+## 5.6. systemd и Caddy
+
+На app-VM:
+
+```bash
+sudo install -m 644 /opt/docanalyzer/deploy/docanalyzer-api.service /etc/systemd/system/docanalyzer-api.service
 sudo systemctl daemon-reload
 sudo systemctl enable --now docanalyzer-api
-sudo install -m 0644 deploy/Caddyfile /etc/caddy/Caddyfile
-sudoedit /etc/caddy/Caddyfile
-sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
-sudo systemctl enable --now caddy
-sudo systemctl reload caddy
-```
-
-Заменить docanalyzer.example.internal на реальное имя. Если Caddy обслуживает другие сервисы, добавить сайт в существующую конфигурацию вместо её замены. Вариант 1: корпоративный PKI — заменить `tls internal` на `tls /etc/caddy/certs/docanalyzer.crt /etc/caddy/certs/docanalyzer.key`, файлы и права чтения для caddy согласовать с инфраструктурой. Вариант 2: `tls internal` — Caddy выпускает сертификат локальным CA; инфраструктура устанавливает его корневой сертификат доверенным на клиентские устройства. Для корпоративного ACME согласовать отдельную конфигурацию и доступность CA. Не использовать curl -k как критерий успеха. HSTS включать после подтверждения доверия и политики инфраструктуры. Лимит тела 10MB выбран для пилота, согласовать с реальными маршрутами. Один worker обязателен из-за jobs в памяти.
-
-## 5.6. Проверки после установки
-
-```bash
 sudo systemctl status docanalyzer-api --no-pager
-sudo journalctl -u docanalyzer-api -n 50 --no-pager
-curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8000/api/health
-bash deploy/smoke-check.sh https://docanalyzer.example.internal
-sudo systemctl restart docanalyzer-api
-for i in $(seq 1 10); do
-  code=$(curl -s --max-time 1 -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/api/health || true)
-  if [ "$code" = 200 ]; then echo 'health OK'; break; fi
-  sleep 1
-done
-[ "$code" = 200 ]
+curl -i http://127.0.0.1:8000/api/health
+curl -i http://127.0.0.1:8000/api/documents
 ```
 
-Подставить реальное DNS. Health 200, документы без cookie 401, docs/openapi/redoc недоступны, UI 200. Из браузера по HTTPS: экран входа; войти двумя пилотными учётками с разрешением и одной без членства в отдельных сессиях; проверить доступные проекты и список permissions в /api/auth/me, личный кабинет, историю, logout и блокировку. При настроенном пилотном проекте первые две учётки должны получить 200 на /api/meta, /api/status, /api/documents и POST /api/ask; учётка без членства — 403. Проверить RMS/general по PILOT_USERS.md. Проверить Secure/HttpOnly/SameSite в DevTools, отсутствие traceback в журнале. Проверить время восстановления health (~10 секунд). После merge пула переустановить чистый venv и повторить health и вход; не добавлять второй путь подключения к БД. Не публиковать cookie и пароли в отчёте.
+Ожидаются active, 200 и 401. Unit запускает `api.app:create_app --factory` на loopback, доверяет forwarded headers только от loopback, использует одного worker и env-файл. При ошибке посмотреть `sudo journalctl -u docanalyzer-api -n 50 --no-pager`, скрыв секреты перед публикацией.
 
-## 5.7. Обновление версии
-
-Согласовать окно обслуживания и резервное копирование БД с ведущим. Подготовить новый git archive, проверить на тестовой VM. Остановить сервис, сохранить предыдущий релиз и локальный конфиг отдельно с ограниченными правами, извлечь новый релиз в чистый каталог, создать новый venv. Не накладывать архив поверх старого кода (останутся удалённые файлы). Пример для VM с одним приложением, из каталога с новым архивом:
+Caddy уже был установлен. Его исходная конфигурация содержала только статическую страницу `docanalyzer.local`. При наличии других сайтов не заменять весь файл. Фактическая последовательность:
 
 ```bash
-sudo systemctl stop docanalyzer-api
-cd /opt
-sudo mv docanalyzer "docanalyzer.previous.$(date +%Y%m%d%H%M%S)"
-sudo install -d -o root -g docapi -m 0750 /opt/docanalyzer
+sudo cp -a /etc/caddy/Caddyfile /etc/caddy/Caddyfile.backup-$(date +%Y%m%d-%H%M%S)
+sudo sed 's/docanalyzer.example.internal/docanalyzer.local/g' /opt/docanalyzer/deploy/Caddyfile | sudo tee /etc/caddy/Caddyfile >/dev/null
+sudo caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+sudo systemctl reload caddy
+sudo systemctl status caddy --no-pager
 ```
 
-Повторить 5.3 с абсолютным путём к новому архиву; восстановить проверенный локальный конфиг из предыдущего релиза, согласовав изменения с новым шаблоном. /etc/docanalyzer.env и /var/lib/docanalyzer сохраняются. Миграции выполняет ведущий БД отдельной ролью, не app_api. Повторить 5.5–5.6. При неуспехе остановить службу и вернуть предыдущий каталог, unit/Caddyfile при их изменении; совместимость схемы при откате согласовать с ведущим по БД.
+Reload выполнять только после `Valid configuration`. Шаблон использует `tls internal`, gzip, лимит 10MB, защитные заголовки, закрывает docs/redoc/openapi и проксирует на 127.0.0.1:8000. При неуспехе восстановить сохранённый Caddyfile, проверить и перечитать конфигурацию. Не отключать HTTPS/CSRF. Для корпоративного PKI согласовать сертификат, ключ и доверие отдельно.
+
+Проверка с самой VM без отключения TLS-проверки:
+
+```bash
+CA=/var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt
+sudo curl --cacert "$CA" --resolve docanalyzer.local:443:127.0.0.1 -i https://docanalyzer.local/api/health
+sudo curl --cacert "$CA" --resolve docanalyzer.local:443:127.0.0.1 -i https://docanalyzer.local/api/documents
+```
+
+## 5.7. Клиентский DNS и доверенный HTTPS
+
+На Mac при включённом WireGuard проверить `dscacheutil -q host -a name docanalyzer.local` и `nc -vz -w 5 192.168.237.241 443`. В фактическом прогоне имя не разрешалось. Локальный обход (не исправляет корпоративный DNS): сохранить `/etc/hosts`, добавить `192.168.237.241 docanalyzer.local`, затем очистить кеш.
+
+```bash
+sudo cp -p /etc/hosts /etc/hosts.backup
+sudo nano /etc/hosts
+sudo dscacheutil -flushcache
+sudo killall -HUP mDNSResponder
+```
+
+На app-VM получить только публичный корневой сертификат (не приватный ключ):
+
+```bash
+sudo install -o dvlp2 -m 644 /var/lib/caddy/.local/share/caddy/pki/authorities/local/root.crt /home/dvlp2/caddy-root.crt
+```
+
+На Mac:
+
+```bash
+scp -i ~/.ssh/dvlp2_ed25519 dvlp2@192.168.237.241:/home/dvlp2/caddy-root.crt ~/Downloads/caddy-root.crt
+openssl x509 -in ~/Downloads/caddy-root.crt -noout -subject -fingerprint -sha256
+```
+
+Сверить отпечаток по доверенному каналу с администратором перед установкой CA. После подтверждения:
+
+```bash
+sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ~/Downloads/caddy-root.crt
+```
+
+Для Ubuntu: `sudo cp root.crt /usr/local/share/ca-certificates/caddy-root.crt` и `sudo update-ca-certificates`. Для Windows — импорт проверенного root.crt в доверенные корневые центры сертификации через корпоративную политику/администратора; при необходимости согласованный hosts-файл Windows. Windows в серверной приёмке не проверялась. Не использовать `curl -k` как критерий успеха. Открыть https://docanalyzer.local и проверить отсутствие предупреждений браузера.
 
 ## 5.8. Пилотные пользователи
 
-Порядок seed, настройки `auth.pilot_project_id`, создания двух пользователей, смены пароля, блокировки и диагностики 403 описан в [PILOT_USERS.md](PILOT_USERS.md). На VM подготовку схемы и seed выполняет ведущий по БД под согласованной ролью, не под app_api. Для CLI на VM используйте временную интерактивную оболочку с существующим защищённым env (оператор с sudo):
+На app-VM, после seed и установки env:
 
 ```bash
 sudo systemd-run --pty --wait --collect --property=User=docapi --property=Group=docapi --property=WorkingDirectory=/opt/docanalyzer --property=EnvironmentFile=/etc/docanalyzer.env /bin/bash
 ```
 
-Внутри неё выполняйте команды из PILOT_USERS.md через `.venv/bin/python`. Если app_api не имеет прав управления учётками, используйте согласованную административную роль через отдельный временный env. Не выдавайте app_api DDL-права. После приёмки отключите временные учётки; пароли и cookie не включайте в отчёт.
+Внутри оболочки:
 
-## Приёмка и merge
+```bash
+cd /opt/docanalyzer
+source .venv/bin/activate
+read -rp 'Pilot project ID: ' PILOT_ID
+python scripts/pilot_users.py create --login pilot_admin --full-name 'Pilot Admin' --project-id "$PILOT_ID" --role pilot_admin
+python scripts/create_user.py --login pilot_analyst --full-name 'Pilot Analyst' --project-id "$PILOT_ID" --role pilot_analyst
+python scripts/create_user.py --login pilot_no_member --full-name 'No membership'
+exit
+```
 
-Ветка пилотного доступа создаётся от ветки канонической схемы PostgreSQL, пока её PR не влит в main; после merge схемы обновить базу PR на main и проверить diff. Запустить `python -m pytest -q` в dev-окружении (pytest.ini ограничивает сбор тестов каталогом tests; server_auth_test.py — ручной PostgreSQL harness), выполнить локальный прогон ниже и review второго разработчика. Заполнить ACCEPTANCE.md по факту. Не утверждать, что тесты пройдены, если они не запускались.
+Пароли вводить интерактивно, минимум 12 символов. При `UniqueViolation` проверить наличие логина и членство SQL-запросом, не удалять существующую учётку и не сбрасывать последовательность без диагностики. В фактическом прогоне pilot_admin уже присутствовал с корректным членством; последовательность была исправна. Для существующего пользователя применять штатные `grant`/`password` при необходимости, см. [PILOT_USERS.md](PILOT_USERS.md). Отмечено предупреждение `PythonFinalizationError` при завершении CLI на Python 3.14; работа сервиса и вход пользователей подтверждены, причина не устранена.
+
+## 5.9. Приёмка и обслуживание
+
+На клиенте из корня репозитория:
+
+```bash
+bash deploy/smoke-check.sh https://docanalyzer.local
+```
+
+Скрипт проверяет health 200, документы без cookie 401, `/api/docs` и `/api/openapi.json` 404, UI 200. В отдельных сессиях проверить вход pilot_admin и pilot_analyst (рабочие API доступны), pilot_no_member (вход возможен, рабочий раздел 403), logout, RMS/general, поиск, cookie Secure/HttpOnly/SameSite. Отдельный расширенный прогон с `scripts/check_pilot_local.py --project-id ID --require-hits` описан в PILOT_USERS.md; не считать выполненным без вывода. Проверить перезапуск:
+
+```bash
+# app-VM
+sudo systemctl restart docanalyzer-api
+sudo systemctl is-active docanalyzer-api
+sudo systemctl is-enabled docanalyzer-api
+# клиент — после восстановления health
+bash deploy/smoke-check.sh https://docanalyzer.local
+```
+
+Сетевой контроль с WireGuard:
+
+```bash
+# клиент: 443 доступен, 5432 недоступен
+nc -vz -w 5 192.168.237.241 443
+nc -vz -w 5 192.168.237.240 5432
+# app-VM: 5432 доступен
+nc -vz -w 5 192.168.237.240 5432
+```
+
+Совместную проверку с администратором зафиксировать отдельно. Не считать общий DNS исправленным на основании hosts одного клиента. При обновлении согласовать окно обслуживания, резервную копию БД, совместимость схемы и откат. Сохранять `/etc/docanalyzer.env`, `/var/lib/docanalyzer`, предыдущий релиз и локальный YAML; для отката остановить сервис и восстановить проверенную версию, unit/Caddyfile при необходимости. Откат схемы требует отдельного согласования. После окончания пилота отключить временные учётки по согласованию. Не публиковать пароль, cookie и приватные ключи.
 
 ## Локальная репетиция без ESXi/WireGuard (WSL Ubuntu 24.04)
 
