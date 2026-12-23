@@ -207,6 +207,7 @@ CREATE TABLE IF NOT EXISTS requirements (
 
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS doc_id BIGINT REFERENCES documents(id) ON DELETE CASCADE;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS chunk_id BIGINT REFERENCES chunks(id) ON DELETE SET NULL;
+ALTER TABLE requirements ADD COLUMN IF NOT EXISTS code TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS page INTEGER;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS text TEXT;
 ALTER TABLE requirements ADD COLUMN IF NOT EXISTS target TEXT;
@@ -250,6 +251,10 @@ BEGIN
     UPDATE requirements SET text = 'Не указано' WHERE text IS NULL;
   END IF;
 END $$;
+UPDATE requirements
+SET code = 'TR-' || lpad(id::text, greatest(3, length(id::text)), '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS requirements_code_key ON requirements(code);
 
 CREATE TABLE IF NOT EXISTS open_questions (
   id BIGSERIAL PRIMARY KEY,
@@ -283,6 +288,12 @@ CREATE TABLE IF NOT EXISTS processes (
   updated_at TIMESTAMPTZ
 );
 
+ALTER TABLE processes ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE processes
+SET code = 'PR-' || lpad(id::text, greatest(3, length(id::text)), '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS processes_code_key ON processes(code);
+
 CREATE TABLE IF NOT EXISTS interfaces (
   id BIGSERIAL PRIMARY KEY,
   code TEXT UNIQUE,
@@ -302,6 +313,12 @@ CREATE TABLE IF NOT EXISTS interfaces (
   updated_at TIMESTAMPTZ
 );
 
+ALTER TABLE interfaces ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE interfaces
+SET code = 'IF-' || lpad(id::text, greatest(3, length(id::text)), '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS interfaces_code_key ON interfaces(code);
+
 CREATE TABLE IF NOT EXISTS responsibilities (
   id BIGSERIAL PRIMARY KEY,
   code TEXT UNIQUE,
@@ -317,6 +334,12 @@ CREATE TABLE IF NOT EXISTS responsibilities (
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ
 );
+
+ALTER TABLE responsibilities ADD COLUMN IF NOT EXISTS code TEXT;
+UPDATE responsibilities
+SET code = 'RS-' || lpad(id::text, greatest(3, length(id::text)), '0')
+WHERE code IS NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS responsibilities_code_key ON responsibilities(code);
 
 CREATE TABLE IF NOT EXISTS conflicts (
   id BIGSERIAL PRIMARY KEY,
@@ -343,7 +366,11 @@ CREATE TABLE IF NOT EXISTS extraction_log (
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS kind TEXT;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS found INTEGER;
 ALTER TABLE extraction_log ADD COLUMN IF NOT EXISTS error TEXT;
+
 DO $$
+DECLARE
+  pk_name text;
+  pk_columns text[];
 BEGIN
   IF EXISTS (
     SELECT 1 FROM information_schema.columns
@@ -351,21 +378,33 @@ BEGIN
       AND table_name = 'extraction_log'
       AND column_name = 'fact_kind'
   ) THEN
-    EXECUTE 'UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL';
+    UPDATE extraction_log SET kind = fact_kind WHERE kind IS NULL;
   END IF;
-END $$;
 
-DO $$
-BEGIN
+  SELECT c.conname, array_agg(a.attname::text ORDER BY k.ord)
+    INTO pk_name, pk_columns
+  FROM pg_constraint c
+  CROSS JOIN LATERAL unnest(c.conkey) WITH ORDINALITY AS k(attnum, ord)
+  JOIN pg_attribute a ON a.attrelid = c.conrelid AND a.attnum = k.attnum
+  WHERE c.conrelid = 'extraction_log'::regclass AND c.contype = 'p'
+  GROUP BY c.conname;
+
+  -- Preserve an existing compatible primary key, including its dependencies.
+  IF pk_columns IS DISTINCT FROM ARRAY['chunk_id', 'kind']::text[] THEN
+    IF pk_name IS NOT NULL THEN
+      EXECUTE format('ALTER TABLE extraction_log DROP CONSTRAINT %I', pk_name);
+    END IF;
+    ALTER TABLE extraction_log ADD PRIMARY KEY (chunk_id, kind);
+  END IF;
+
   IF EXISTS (
-    SELECT 1
-    FROM information_schema.columns
+    SELECT 1 FROM information_schema.columns
     WHERE table_schema = current_schema()
       AND table_name = 'extraction_log'
-      AND column_name = 'kind'
+      AND column_name = 'fact_kind'
+      AND is_nullable = 'NO'
   ) THEN
-    ALTER TABLE extraction_log DROP CONSTRAINT IF EXISTS extraction_log_pkey;
-    ALTER TABLE extraction_log ADD PRIMARY KEY (chunk_id, kind);
+    ALTER TABLE extraction_log ALTER COLUMN fact_kind DROP NOT NULL;
   END IF;
 END $$;
 

@@ -1,0 +1,13 @@
+﻿DocAnalyzer BENCHMARK BASELINE
+Date: 2026-12-23
+Database: docanalyzertest (remote PostgreSQL)
+Method: 1 warm-up + 5 measurements, median
+
+Document catalog: 890.6 ms
+Facts list: 280.0 ms
+Search: 12632.3 ms
+
+Authentication: HTTP 200
+All three operations successful.
+API response time, not full document processing time.
+No passwords, keys or cookies included.
